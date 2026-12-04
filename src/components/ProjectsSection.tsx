@@ -64,20 +64,22 @@ const projects = [
 
   {
     id: "04",
-    name: "NPC SniperBot",
-    stack: ["Java", "Robocode", "Lógica de programação"],
+    name: "TEKOHÁ — Produtos Artesanais",
+    stack: ["HTML5", "CSS3", "JavaScript", "Docker", "NGINX"],
     problem:
-      "Desenvolvimento de um agente autônomo para ambiente de batalha, explorando tomada de decisão, movimentação e comportamento programado.",
+      "Protótipo de loja artesanal com design minimalista e navegação fluida. Catálogo com filtros por aroma, galerias interativas, sacola por unidade ou lote e ambiente Docker com NGINX.",
     highlights: [
-      "Comportamento autônomo",
-      "Lógica de combate",
-      "Programação orientada a eventos",
-      "Tomada de decisão em tempo de execução",
+      "28 produtos e 84 imagens organizadas em galerias",
+      "Mega menu com prévias e filtros combinados",
+      "Layout responsivo e navegação por teclado",
+      "Sacola de simulação por unidade e lote",
+      "Contêiner sem privilégios e políticas HTTP restritivas",
+      "Oito testes automatizados das regras do catálogo",
     ],
-    link: "https://github.com/iagomonteiro13579/robocode.NPC",
-    difficulty: "★★★☆☆",
-    category: "Java / Robótica",
-    status: "Projeto experimental",
+    link: "https://github.com/iagomonteiro13579/tekoha-loja-de-produtos-artesanais",
+    difficulty: "★★★★☆",
+    category: "Front-end / E-commerce",
+    status: "Protótipo navegável em evolução",
   },
 ];
 
