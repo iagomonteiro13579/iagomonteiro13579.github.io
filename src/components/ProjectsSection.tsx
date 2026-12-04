@@ -77,7 +77,7 @@ const projects = [
       "Oito testes automatizados das regras do catálogo",
     ],
     link: "https://github.com/iagomonteiro13579/tekoha-loja-de-produtos-artesanais",
-    difficulty: "★★★★☆",
+    difficulty: "★★★★★",
     category: "Front-end / E-commerce",
     status: "Protótipo navegável em evolução",
   },
