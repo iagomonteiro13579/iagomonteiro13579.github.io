@@ -1,0 +1,103 @@
+/* Caderno técnico */
+.planta .rodape #foco-rede[hidden]{display:none}
+.planta .rodape #foco-rede{background:#e1fdff;color:#074996;padding-inline:10px;font-size:12px;font-weight:640}
+.planta .rodape:has(#foco-rede:not([hidden])) small{display:none}
+.mapa .tecnica .moveis{opacity:.56}
+.mapa .tecnica .numero{display:none}
+.mapa .tecnica .numero.ativo{display:block}
+.mapa .tecnica .redes polyline{filter:drop-shadow(0 0 .05px #002554)}
+.tour .dica{top:calc(var(--pad) + 60px)}
+.sem3d .ferramentas:has(.camadas:only-child){display:none}
+@media(max-width:500px){
+  .planta .rodape #foco-rede{font-size:11px;min-width:52px;max-width:57px;padding:3px;line-height:1.2}
+  .planta .rodape button{min-width:28px}
+  .planta .rodape output{letter-spacing:0}
+}
+@media(max-width:365px){
+  .planta .rodape #foco-rede{max-width:46px;min-width:42px}
+  .planta .rodape #legenda-toggle{padding:2px;font-size:11px}
+  .barra nav{gap:1px}
+  .barra nav a{font-size:11px;padding-inline:5px}
+}
+.planta{--side:clamp(270px,24vw,398px);background:#074997;color:#ecfdff;display:flex}
+.caderno{display:grid;grid-template-rows:auto 1fr auto;min-width:0;flex:1;padding:0 18px}
+.planta .ferramentas,.planta .zoom{position:relative;inset:auto;transform:none;display:flex;border-radius:0;background:none;box-shadow:none;padding:0}
+.planta .ferramentas{padding:9px 0;gap:12px;justify-content:start;width:100%;max-width:100%}
+.planta #piso,.planta #disciplina,.planta summary{font-weight:600;min-height:38px;background:#1161b2;color:#e1f9ff;border:1px solid #b2f4ff75;border-radius:7px;padding-inline:12px}
+.planta .camadas{margin-left:auto;position:relative}
+.planta .folha{left:auto;right:0;color:var(--tinta)}
+.planta #piso{flex:none}
+.planta .camadas[open] summary,.planta .camadas summary:hover{background:#dff8ff;color:#073970}
+.prancha{position:relative;overflow:hidden;min-height:0;border:1px solid #ccf8ff;box-shadow:inset 0 0 0 5px #074997,inset 0 0 0 6px #c6f5ff;background:linear-gradient(#b7eaff12 1px,transparent 1px),linear-gradient(90deg,#b7eaff12 1px,transparent 1px),radial-gradient(ellipse at center,#0c63c6,#074798);background-size:16px 16px,16px 16px,auto}
+.planta .mapa{inset:10px}
+.mapa .zonas rect{fill:#94d6ff0a;stroke:#a9eaff;stroke-width:.036;stroke-dasharray:.15 .08}
+.mapa .zonas rect:hover{fill:#a3d8ff55}
+.mapa .zonas rect.ativa{fill:#6ee4ff48}
+.mapa .numero.ativo circle{fill:white;stroke:white}
+.mapa .numero.ativo text{fill:#094d98;font-weight:700}
+.mapa .tecnica .numero{opacity:.70}
+.mapa .tecnica text{opacity:1}
+.mapa [data-ponto]:is(:hover,:focus-visible) circle:nth-of-type(2){stroke:white;stroke-width:.12}
+.mapa [data-ponto]:focus-visible{outline:none}
+.rodape,.paginas{display:flex;align-items:center;justify-content:space-between}
+.rodape{min-height:56px}
+.paginas output{font-size:13px;letter-spacing:.07em;font-variant-numeric:tabular-nums}
+.rodape button{min-height:38px;border-radius:7px}
+.rodape button:not(:disabled):hover{background:#ffffff20;color:white}
+.rodape small{font-size:12px;color:#c8f8ff}
+.rodape #legenda-toggle,#fechar-legenda{display:none}
+.planta .lateral{position:relative;inset:auto;border:none;flex:none;color:var(--tinta);width:var(--side)}
+.planta h2,.planta h3{margin:0;font-weight:630;letter-spacing:-.04em;line-height:1.3}
+.planta h2{font-size:21px}
+.planta h3{font-size:16px;margin-top:15px}
+#legenda{padding:10px 15px;max-height:43%;overflow:auto;border-bottom:1px solid var(--traco);scrollbar-width:thin}
+.simbolos{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px;font-size:11px}
+.simbolos span{display:flex;align-items:center;gap:7px}
+.simbolos svg{box-sizing:content-box;flex:none;padding:3px;background:#0b509e;color:#c5f5ff;border-radius:4px;width:16px;height:16px}
+.simbolos i{width:18px;border-width:2px 0 0;outline:4px solid #084a8e;margin-left:4px;margin-right:3px}
+.planta .lista-ambientes{padding:6px}
+.planta .lista-ambientes button{padding:9px 10px;font-size:13px;gap:10px}
+.planta .lista-ambientes button span{display:grid;place-content:center;width:25px;aspect-ratio:1;border:1px solid #b2bece;border-radius:50%;font-family:inherit;font-size:11px}
+.lista-ambientes small{display:block;color:#555f69;margin-top:2px;font-size:11px}
+.planta .lista-ambientes .ativa{background:#d9e8fa}
+.planta .lista-ambientes .ativa span{background:#094d98;color:white;border-color:transparent}
+.planta #entrar{background:#094d98}
+.planta #entrar:hover{background:#06386d}
+.planta .escolha select{max-width:none}
+@media(max-width:1000px){
+  .planta #piso,.planta #disciplina,.planta summary{padding-inline:6px;font-size:12px}
+  .planta #piso,.planta #disciplina{max-width:37%}
+  .planta .ferramentas{gap:5px}
+  .planta .ferramentas .ico,.rodape small{display:none}
+  .caderno{padding-inline:10px}
+}
+@media(max-width:765px),(max-height:505px){
+  .planta{--side:0px;display:block}
+  .caderno{height:calc(100% - 114px - env(safe-area-inset-bottom))}
+  .planta .lateral{position:absolute;top:auto;bottom:0;left:0;right:0;width:100%;z-index:3}
+  .planta .escolha{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:7px 14px max(12px,env(safe-area-inset-bottom))}
+  .planta .escolha select{max-width:100%;font-size:14px}
+  .planta .medidas{padding:0;display:grid;font-size:11px;justify-items:end;align-content:center;gap:0}
+  .planta #entrar{grid-column:1/-1}
+  .planta:not(.aberto) :is(#legenda,.lista-ambientes){display:none}
+  .planta.aberto .lateral{top:0;overflow:auto}
+  .planta.aberto :is(#legenda,.lista-ambientes){display:block}
+  .planta #fechar-legenda,.planta #legenda-toggle{display:flex}
+  .planta #legenda-toggle{font-size:12px;padding:0 7px;border:1px solid #b2f4ff75}
+  .rodape{min-height:50px}
+  .rodape button{min-width:32px}
+  .rodape output{font-size:11px}
+  .planta #piso{max-width:32%}
+  .planta #disciplina{max-width:none;flex:1;min-width:0}
+  .planta .mapa{inset:8px}
+  .planta .ferramentas{padding-block:6px}
+  .planta .folha{max-height:calc(100dvh - 235px)}
+}
+@media(max-height:505px){
+  .caderno{height:100%;grid-template-rows:40px 1fr 38px}
+  .planta .lateral{display:none}
+  .planta.aberto .lateral{display:flex}
+  .planta #piso,.planta #disciplina,.planta summary{min-height:32px}
+  .planta .rodape{min-height:36px}
+  .planta .folha{max-height:calc(100dvh - 113px)}
+}

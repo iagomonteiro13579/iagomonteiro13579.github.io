@@ -1,0 +1,27 @@
+#motor{margin-top:30px;scroll-margin-top:100px}
+#motor h3{font-size:20px;letter-spacing:-.03em}
+#tecnica dl{margin:0 0 14px;display:block}
+#tecnica dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:baseline;column-gap:clamp(18px,3vw,56px);padding:14px 0;border-bottom:1px solid #fff2;font-size:14px;line-height:1.4}
+#tecnica dl div:first-child{border-top:1px solid #fff2}
+#tecnica dt{color:#bfc1c5}
+#tecnica dd{margin:0;text-align:right;font-weight:600}
+.pontos button{position:absolute;transform:translate(-50%,-50%);width:31px;height:31px;border-radius:50%;background:#06090d70;backdrop-filter:blur(3px);border:1px solid #fffe;color:white;box-shadow:0 0 0 5px #ffffff28,0 2px 10px #0006;font-size:13px;font-weight:800;transition:background .2s,color .2s}
+.pontos button:is(:hover,:focus-visible,[aria-expanded=true]){background:#559eff;color:#111}
+@media(max-width:950px){.pontos button{width:26px;height:26px;font-size:12px}}
+.peca{width:min(350px,93%);border:1px solid #ffffff38;background:#101216f7;box-shadow:0 12px 34px #0007;border-radius:9px;padding:15px;z-index:10;overflow:auto;overscroll-behavior:contain}
+.peca .sair{position:absolute;right:3px;top:2px;width:32px;height:32px;font-size:21px}
+.peca .recorte,.peca .interna{float:left;width:40%;margin-right:12px;border-radius:6px;aspect-ratio:1.5;object-fit:contain}
+.peca .recorte{position:relative;overflow:hidden;aspect-ratio:1.6}
+.peca .recorte img{position:absolute;width:400%;height:360%;max-width:none}
+.peca small{letter-spacing:.04em;font-size:10px;display:block;padding-right:16px}
+.peca h3{font-size:17px;line-height:1.15;margin:6px 0}
+.peca p{clear:both;padding-top:10px;font-size:13px;line-height:1.4;color:#eee;margin:0}
+.peca a{display:inline-block;color:#a9cfff;font-size:11px;margin-top:9px}
+.peca nav{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px}
+.peca nav button{font-size:11px;padding:6px;border:1px solid #fff3;border-radius:4px;text-align:left}
+.peca nav button[aria-pressed=true]{background:#ffffff19;border-color:#fff8}
+@media(max-width:820px){.peca{padding:12px}.peca .interna,.peca .recorte{width:32%}.peca h3{font-size:16px}.peca p{font-size:12px}.peca nav button{padding:5px}}
+@media(prefers-reduced-motion:reduce){.pontos button{transition:none}}
+.peca nav{position:static;transform:none;left:auto}
+.hero:has(.peca:not([hidden])) #identidade{visibility:hidden}.peca nav{width:100%}.peca nav button{overflow-wrap:anywhere}
+#tecnica dt{font-size:12px;letter-spacing:.05em;text-transform:none}#tecnica dd{font-size:clamp(15px,1.15vw,19px);letter-spacing:-.015em;overflow-wrap:anywhere}

@@ -1,0 +1,101 @@
+#tabs #fidelidade{color:#783b1c;display:flex;gap:7px;align-items:center;font-weight:800}
+#fidelidade svg{width:18px}
+#tabs #fidelidade:hover{opacity:1;border-color:#d59943}
+#panel[data-view=club]{padding:28px 7% 36px;background:#fffbf3;min-height:100%;color:#311c11}
+[data-view=club] .club-top{min-height:44px;margin-bottom:14px;display:flex;align-items:center}
+[data-view=club] h3{margin:8px 0 18px;font-size:38px}
+[data-view=club] .club-top h3{margin:0}
+[data-view=club] h4{font:26px Georgia;margin:28px 0 8px}
+#panel[data-view=club] p{margin:15px 0;font-size:14px;line-height:1.55}
+[data-view=club] .spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.member-card{color:#ffefd7;background:radial-gradient(ellipse at top right,#74412a,transparent 74%),#381c10;border-radius:18px;padding:20px 22px;font-size:13px}
+.member-card .spread{font-size:14px;color:#ffcd7e;letter-spacing:.1em}
+.member-card .spread span{font:24px Georgia;letter-spacing:-.04em}
+.member-card .balance{margin-top:8px;font-size:15px}
+.member-card .balance strong,.member-card .code{font:36px Georgia;color:white}
+.member-card .code{padding:16px 0;letter-spacing:.1em}
+.stamps{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:8px 0 12px}
+.stamps i{border:1px dashed #ffce814d;border-radius:6px;text-align:center;padding:3px 0}
+.bar-icon{width:24px;max-width:100%;height:29px;display:inline-block;vertical-align:middle}
+.stamps i:not(.stamped) svg{filter:grayscale(1) brightness(2.3);opacity:.27}
+.stamps .stamped{background:#ffd587;border-color:transparent}
+.month-line{font-size:17px;margin:12px 0 10px}
+.month-line b:first-letter{text-transform:uppercase}
+.month-line button{border-radius:50%;border:1px solid #d6c6b2;width:35px;height:35px;font:28px/1 Georgia;padding-bottom:4px}
+[data-view=club] button:disabled{opacity:.32;cursor:default}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.month-grid>b{text-transform:uppercase;font-size:10px;letter-spacing:.08em;color:#765541;padding:0 0 6px}
+.cal-day{min-height:43px;border-radius:9px;position:relative;background:#f6efe4;border:1px solid transparent;font-weight:600}
+.cal-day[aria-current=date]{border-color:#a76027}
+.cal-day:hover:not(:disabled){background:#fbe4bc;opacity:1}
+.cal-day.waiting:after,.legend i{content:"";width:6px;height:6px;border-radius:50%;background:#b35d03}
+.cal-day.waiting:after{position:absolute;right:3px;top:3px}
+.cal-day.earned{background:#ffe6b6}
+.cal-day.earned span{position:absolute;left:4px;top:3px;font-size:10px;line-height:1}
+.cal-day .bar-icon{width:21px;position:absolute;bottom:2px;left:50%;transform:translateX(-50%)}
+.cal-day b{position:absolute;bottom:1px;right:1px;line-height:1.25;background:#542915;color:white;font-size:10px;border-radius:6px;padding:1px 3px}
+.legend{display:flex;align-items:center;gap:5px;color:#765541;font-size:12px;padding:9px 0}
+.legend .bar-icon{width:15px}.legend i{margin-left:12px}.legend button{margin-left:auto;text-decoration:underline;padding:6px}
+[data-view=club] .solid,[data-view=club] .gold{display:block;text-align:center;background:#351909;color:#fff8e9;padding:14px 16px;width:100%;border-radius:42px;margin:12px 0;font-weight:700;font-size:14px}
+[data-view=club] .gold{background:#ffcb66;color:#361a10;margin-bottom:0}
+[data-view=club] .under{font-weight:650;color:#784624;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+#panel[data-view=club] .demo-note{font-size:12px;color:#785d4d;margin-bottom:0}
+.club-note:not(:empty){background:#ffe4ad;padding:12px 14px;margin:0 0 14px;border-radius:10px;font-weight:650}
+.sale,.drink-option{padding:14px 0;display:flex;gap:12px;align-items:center;border-top:1px solid #e4d7c5;justify-content:space-between;font-size:13px;line-height:1.7;flex-wrap:wrap}
+.sale strong,.drink-option strong{font-size:16px}
+.sale>b{color:#74411c}
+.sale .verify-actions{display:flex;gap:12px;align-items:center}
+.sale .solid{width:auto;margin:0}
+#verify{margin-top:22px}
+#verify input{margin:8px 0;font-size:20px;background:#fff}
+#verify [role=alert]{color:#962b19}
+.drink-option{width:100%;flex-wrap:nowrap;text-align:left}
+.drink-option .photo,.voucher .photo{width:23%;flex:none}
+.drink-option span:last-child{margin-left:auto}
+.voucher .sale{justify-content:start}
+@media(max-width:700px){
+ #tabs{column-gap:13px;row-gap:8px}
+ #tabs #fidelidade{gap:4px}
+ #panel[data-view=club]{padding:18px 5%}
+ .member-card{padding:16px}.stamps{gap:2px}
+ .cal-day{min-height:40px}
+ .month-grid{gap:3px}
+ .cal-day .bar-icon{width:17px;bottom:0}
+ .cal-day.earned span{font-size:9px}
+ .links{font-size:13px}
+}
+@media(max-width:420px){#tabs{column-gap:10px}#tabs button{font-size:11.5px}#fidelidade svg{width:15px}}
+/* Ticket do Clube Grão */
+.gold-ticket{display:grid;place-items:center;position:relative;width:142px;aspect-ratio:1.86;flex:none;isolation:isolate;transform:rotate(-5deg);filter:drop-shadow(0 5px 5px #2b10094d)}
+.gold-ticket:before,.gold-ticket:after{content:"";position:absolute;inset:0;border-radius:6px;z-index:-1;mask:radial-gradient(circle at left,#0000 6.5%,#000 7%) left/51% 100% no-repeat,radial-gradient(circle at right,#0000 6.5%,#000 7%) right/51% 100% no-repeat}
+.gold-ticket:before{background:linear-gradient(115deg,#a4600a,#e5ad3c 13%,#ffe292 24%,#fff2b3 30%,#df9a23 50%,#fdcd63 68%,#fff1a0 80%,#bf7c09);box-shadow:inset 0 1px 1px #ffffcf,inset 0 -2px 2px #924710}
+.gold-ticket:after{background:repeating-linear-gradient(120deg,transparent 0 2px,#87430419 2px 3px);opacity:.58}
+.gold-ticket>span{position:absolute;inset:8% 8%;border:1px solid #96540a80;border-radius:4px;box-shadow:0 1px 0 #fff4ae, inset 0 1px 0 #fff4ae;display:grid;place-items:center}
+.gold-ticket svg{width:auto;height:69%;position:absolute;color:#8e4b08;filter:drop-shadow(0 1px 0 #ffffc1) drop-shadow(0 -1px 0 #61340d)}
+.claim{display:flex;align-items:center;gap:7%;width:100%;padding:18px 4px 5px;border-top:1px solid #ffcf754d;margin-top:13px;text-align:left}
+.claim>span+span{display:grid;gap:5px;font-size:13px}
+.claim strong{font:24px/1 Georgia;letter-spacing:-.03em}
+.member-card .claim>span>span{color:#ffd384}
+.ticket-display{display:grid;place-items:center;padding:22px 0 36px}
+.ticket-display .gold-ticket{width:min(220px,72%)}
+@media(max-width:440px){
+ .claim .gold-ticket{width:41%}.claim{gap:6%}.claim strong{font-size:21px}.claim>span+span{font-size:12px}
+}
+@media(max-width:370px){#tabs{width:100%;justify-content:space-between;column-gap:3px}#tabs button{font-size:11px}#tabs #fidelidade svg{display:none}}
+.member-card .balance.spread>span:first-child{font-family:inherit;letter-spacing:0;font-size:15px}
+.member-card .balance.spread>span:first-child strong{font-size:32px}
+.ticket-count{display:inline-block;font:700 14px/1.35 Manrope,sans-serif;color:#693610}
+.member-card .balance .ticket-count{font:700 13px/1.35 Manrope,sans-serif;letter-spacing:0;background:#ffdf9e;color:#4d260c;padding:6px 12px;border-radius:40px}
+.pickup{background:radial-gradient(ellipse at right top,#734529,transparent 75%),#381c10;color:#ffdb94;text-align:center;padding:20px 4px;border-radius:16px;margin-bottom:16px}
+.pickup small{color:inherit}
+.pickup-code{display:block;font:700 clamp(26px,8vw,40px)/1.4 Manrope,sans-serif;letter-spacing:.09em;color:#fff8df;margin:6px 0;user-select:all}
+[data-countdown]{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+#validate-ticket input{font:700 23px Manrope,sans-serif;padding:13px 12px;margin:8px 0;text-align:center;letter-spacing:.12em;background:white;text-transform:uppercase;width:100%}
+#validate-ticket [role=alert]{color:#962b19}
+#validate-ticket+.spread{font-size:13px}
+@media(max-width:370px){
+ .member-card .balance .ticket-count{font-size:11px;padding:6px 8px}
+ .claim strong{font-size:18px}
+ #validate-ticket+.spread{font-size:12px}
+}
+

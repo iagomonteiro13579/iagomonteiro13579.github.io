@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR" data-site="motos">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Apex">
+<meta property="og:title" content="Apex — Motocicletas BMW">
+<meta property="og:description" content="Conheça Apex no portfólio Forma.">
+<meta property="og:url" content="https://iagomonteiro13579.github.io/f/motos/">
+<meta property="og:image" content="https://iagomonteiro13579.github.io/f/motos/compartilhar.png">
+<meta property="og:image:alt" content="Apex — Motocicletas BMW">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iagomonteiro13579.github.io/f/motos/compartilhar.png">
+<script defer src="../interacao.js"></script>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Apex — Motocicletas seminovas BMW</title>
+<link rel="stylesheet" href="../manrope/index.css">
+<link rel="stylesheet" href="style.css?v=gt34">
+<link rel="stylesheet" href="apex.css?v=gt36"><link rel="stylesheet" href="../adaptacao.css">
+<script defer src="../traducoes.js"></script>
+<script defer src="../idiomas.js"></script>
+<body>
+<svg style="display:none"><symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol></svg>
+<header>
+<a class="brand" href="./" aria-label="Apex início"><svg viewBox="0 0 50 32"><path fill="currentColor" stroke="none" d="M0 31 24 1h10L10 31zm16 0L36 6l13 25H38l-4-9-7 9Z"/></svg>APEX</a>
+<nav><a href="#modelos">Seminovas</a><a href="#loja">Florianópolis</a></nav>
+<button class="search" aria-label="Buscar modelo"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+<button aria-label="Favoritos" id="favorites"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-2 12 5 18-2 27 5 21 12Z"/></svg></button><button id="account" aria-label="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><path d="M3 22a9 9 0 0 1 18 0"/></svg></button><button id="bag" aria-label="Carrinho"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg><b></b></button><button class="menu" aria-label="Abrir menu"><svg viewBox="0 0 28 24"><path d="M0 5h28M0 12h28M0 19h28"/></svg></button>
+</header>
+<main>
+<section class="hero" aria-label="Destaques">
+<div class="stage"><img id="photo" src="7.webp?v=gt34" fetchpriority="high" alt=""><div id="pins"></div></div>
+<div class="copy" aria-live="polite">
+<img class="bmw" src="bmw.svg" alt="BMW Motorrad">
+<h1></h1><p id="trim"></p>
+<div class="actions"><button class="more">Explorar modelo <svg><use href="#arrow"/></svg></button><button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9v6m5-10v14m5-18v22m5-17v12m5-9v6"/></svg><span>Ligar moto</span></button><button class="like" aria-label="Favoritar"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-2 12 5 18-2 27 5 21 12Z"/></svg></button></div>
+</div>
+<div class="controls">
+<button id="prev" aria-label="Modelo anterior"><svg><use href="#arrow"/></svg></button>
+<button id="next" aria-label="Próximo modelo"><svg><use href="#arrow"/></svg></button>
+<b id="count"></b><div class="track"></div>09<button id="pause" aria-label="Pausar destaques">Ⅱ</button>
+</div>
+<a class="down" href="#estudio">Ver fotos e ficha <svg><use href="#arrow"/></svg></a>
+</section>
+<section id="estudio" aria-label="Galeria e ficha técnica"></section><section id="modelos"><small>Seminovas BMW</small><h2>Modelos</h2><div id="filters"></div><div id="sort"><select id="year" aria-label="Ano"><option value="">Todos os anos</option><option>2025</option><option>2024</option><option>2022</option><option>2017</option></select><select aria-label="Preço" id="limit"><option value="">Qualquer preço</option><option value="55000">Até R$ 55 mil</option><option value="75000">Até R$ 75 mil</option><option value="90000">Até R$ 90 mil</option></select><select id="order" aria-label="Ordenar"><option value="">Destaques</option><option value="price">Menor preço</option><option value="km">Menor quilometragem</option></select><button id="reset">Limpar filtros</button></div><div id="grid"></div></section>
+</main>
+<footer id="loja"><div><h3>Apex</h3><a href="#modelos">Modelos</a></div><div><h3>Forma</h3><a href="../">Voltar ao portfólio</a></div><p>Projeto independente de portfólio. Imagens ilustrativas por IA. Valores de referência, sem oferta de venda.</p></footer>
+<dialog><button id="close" aria-label="Fechar">×</button><div id="panel"></div></dialog>
+<script src="parts.js?v=gt34"></script><script>
+const bikes=[
+['F 900 R','Sport Plus','Roadster','Uma naked de posição ereta, com o motor bicilíndrico à vista e linhas compactas.'],
+['R 1300 GS','Option 719','Adventure','O farol em X e as rodas douradas destacam o perfil desta GS com motor boxer.'],
+['R 1250 GS','Premium Triple Black','Adventure','Acabamento escuro, farol assimétrico e os cilindros opostos do motor boxer.'],
+['F 800 GS','Plus','Adventure','Postura ereta e carenagem compacta para alternar entre a cidade e a estrada.'],
+['F 900 GS','Adventure','Adventure','Para-brisa alto e proteções laterais marcam a versão voltada às viagens longas.'],
+['C 400 X','Sport','Urbana','Uma scooter com transmissão automática e apoio amplo para os pés no uso urbano.'],
+['S 1000 RR','Passion · Racing Red','Esportiva','O quatro-cilindros com ShiftCam combina 210 cv e comando de admissão variável. As aletas dianteiras ajudam a manter a roda no chão em alta velocidade.'],
+['M 1000 RR','M Motorsport','Esportiva','As rodas de carbono e as aletas M 3.0 acompanham o motor de 218 cv desenvolvido para uso em pista.'],
+['HP4 RACE','Série de 750 unidades','Esportiva','Exclusiva para circuito fechado. A BMW combinou quadro e rodas de carbono com um motor de competição de 215 cv.']
+]
+const $=s=>document.querySelector(s), dialog=$('dialog'),panel=$('#panel')
+let current=7,requestId=0
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const ease='cubic-bezier(.22,.74,.24,1)'
+async function show(i){
+ const seq=++requestId, target=(i+bikes.length)%bikes.length
+ const forward=i>=current
+ stopSound();resetTimer()
+ const previous=$('#photo')
+ let photo=previous
+ const moving=target!==current&&!reduceMotion.matches
+ if(target!==current){
+   const incoming=new Image()
+   incoming.src=target+'.webp'
+   try{await incoming.decode()}catch{return}
+   if(seq!==requestId)return
+   photo=incoming
+ }
+ for(const el of [$('.copy'),$('#pins')])el.getAnimations().forEach(a=>a.cancel())
+ const older=[...document.querySelectorAll('.stage > img')]
+ if(previous!==photo){
+   previous.removeAttribute('id')
+   previous.className='outgoing'
+   previous.alt=''
+   previous.setAttribute('aria-hidden','true')
+   previous.style.zIndex='-2'
+   previous.style.objectPosition=matchMedia('(max-aspect-ratio:1/1)').matches?'85% center':'64% center'
+   photo.id='photo'
+   previous.after(photo)
+   if(!moving)older.forEach(image=>image.remove())
+ }
+ current=target;loadStudio(current)
+ updateHeart();markers(current)
+ $('#sound').hidden=current===8
+ $('#sound').title=current>=6?'Áudio BMW de referência da família, edição 2022':''
+ const [name,v]=bikes[current]
+ photo.alt='BMW '+name+' '+v
+ $('h1').textContent=name
+ $('#trim').textContent=v
+ $('#count').textContent='0'+((current+2)%9+1)
+ $('.track').style.setProperty('--pos',(current+2)%9)
+ if(moving){
+   const reveal=photo.animate([
+    {clipPath:forward?'inset(0 0 0 100%)':'inset(0 100% 0 0)',transform:'scale(1.09)'},
+    {clipPath:'inset(0)',transform:'scale(1)'}
+  ],{duration:850,easing:ease})
+   reveal.onfinish=()=>older.forEach(image=>image.remove())
+   $('.copy').animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:650,easing:ease})
+   $('#pins').animate([{opacity:0},{opacity:1}],{delay:675,duration:225,fill:'backwards',easing:ease})
+ }
+}
+$('#prev').onclick=()=>show(current-1)
+$('#next').onclick=()=>show(current+1)
+document.onkeydown=e=>{if(!dialog.open && e.key.startsWith('Arrow') && ['Left','Right'].includes(e.key.slice(5))) show(current+(e.key==='ArrowLeft'?-1:1))}
+let start
+$('.hero').ontouchstart=e=>start=e.touches[0].clientX
+$('.hero').ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>70)show(current-Math.sign(dx))}
+dialog.onclose=()=>dialog.classList.remove('side')
+function openPanel(html){stopSound();closePart();panel.innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
+$('#close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+const heartIcon='<svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-2 12 5 18-2 27 5 21 12Z"/></svg>'
+</script><dialog id="ampliacao" aria-label="Imagem ampliada"><img><button class="exit" aria-label="Fechar">×</button><button data-step="-1" aria-label="Anterior">←</button><button data-step="1" aria-label="Próxima">→</button></dialog><script src="estudio.js?v=gt34"></script><script src="shop.js?v=gt36"></script></body></html>

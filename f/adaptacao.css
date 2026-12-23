@@ -1,0 +1,242 @@
+/* Controles e formulários comuns aos oito temas. */
+forma-language {display:inline-flex; flex:none; width:44px; height:44px; align-self:center}
+header :is(button,a),button,summary {touch-action:manipulation}
+dialog[open] {overscroll-behavior:contain;max-height:calc(100dvh - 24px)}
+dialog :is(p,label,button,h2,h3) {overflow-wrap:anywhere}
+@media(max-width:900px),(pointer:coarse) {
+  input:not([type=checkbox],[type=radio],[type=range]),textarea,select {font-size:max(16px,1em)}
+}
+[data-site=forma] header nav {margin-left:auto}
+[data-site=forma] forma-language {margin-left:10px}
+@media(max-width:350px) {
+ [data-site=forma] header {padding-inline:10px}
+ [data-site=forma] h1 {font-size:22px}
+ [data-site=forma] h1 svg {width:24px}
+ [data-site=forma] forma-language {margin-left:4px}
+}
+/* Vértice */
+[data-site=carros] header :is(a,button) {min-height:44px;min-width:44px;align-items:center;justify-content:center}
+[data-site=carros] header nav a {display:inline-flex}
+[data-site=carros] #conta {margin-left:auto}
+[data-site=carros] #menu {margin-left:4px}
+[data-site=carros] header forma-language {margin-left:14px}
+@media(max-width:760px) {
+ [data-site=carros] :is(#menu,header forma-language){margin-left:0}
+ [data-site=carros] #identidade h1{font-size:clamp(26px,10.5vw,56px);overflow-wrap:anywhere}
+ [data-site=carros] #dados dd {font-size:clamp(18px,5.75vw,23px)}
+ [data-site=carros] #dados dt {letter-spacing:.055em}
+ [data-site=carros] .intro {max-width:90%}
+ [data-site=carros] #vistas button {overflow-wrap:anywhere;min-height:44px}
+}
+@media(max-height:540px) and (min-width:541px){
+ [data-site=carros] .hero {min-height:530px}
+ [data-site=carros] header {height:60px}
+ [data-site=carros] #palco img {width:min(113%,890px);height:auto;top:51%;left:auto;right:0;translate:0 -50%;object-fit:contain}
+ [data-site=carros] .intro {display:flex;position:absolute;top:14%;width:90%;justify-content:space-between;align-items:center}
+ [data-site=carros] .intro .cta {position:static;margin:0;min-height:42px}
+ [data-site=carros] #identidade h1 {font-size:clamp(24px,4.3vw,40px);margin:6px 0}
+ [data-site=carros] .base {gap:12px;padding:12px 0;flex-direction:row}
+ [data-site=carros] #dados {gap:3vw;width:auto}
+ [data-site=carros] #dados dd {font-size:20px}
+ [data-site=carros] #dados dt {font-size:9px;letter-spacing:.08em}
+}
+/* Brasa e Grão */
+:is([data-site=brasa],[data-site=grao]) header button {min-height:44px}
+:is([data-site=brasa],[data-site=grao]) .tools {gap:clamp(4px,.65vw,12px)}
+:is([data-site=brasa],[data-site=grao]) header :is(.mobile,.tools button) {min-width:38px}
+@media(max-width:1000px) {
+ :is([data-site=brasa],[data-site=grao]) header nav {display:none}
+ :is([data-site=brasa],[data-site=grao]) header .mobile {display:grid;place-items:center}
+ :is([data-site=brasa],[data-site=grao]) header {margin-inline:3%}
+ :is([data-site=brasa],[data-site=grao]) header .tools {gap:0}
+}
+@media(max-width:400px) {
+ :is([data-site=brasa],[data-site=grao]) header :is(.mobile,.tools button) {min-width:34px}
+ [data-site=brasa] header .logo {font-size:19px;letter-spacing:.08em}
+ [data-site=grao] header .logo {font-size:26px}
+}
+@media(max-width:345px) {
+ :is([data-site=brasa],[data-site=grao]) header .logo svg {display:none}
+ :is([data-site=brasa],[data-site=grao]) header :is(.mobile,.tools button) {min-width:30px}
+ [data-site=brasa] header .logo {font-size:16px}
+ [data-site=grao] header .logo {font-size:23px}
+}
+/* Plano */
+[data-site=plano] .cabecalho .retorno,[data-site=plano] .topo .forma {margin-left:auto}
+[data-site=plano] .cabecalho forma-language,[data-site=plano] .topo forma-language {margin-left:12px}
+[data-site=plano] .editorial h1 span {letter-spacing:.84em}
+@media(max-width:1100px) and (min-width:761px){
+ [data-site=plano] .cabecalho nav {letter-spacing:.06em;gap:1.8vw;left:40%}
+ [data-site=plano] .retorno {padding-inline:9px;letter-spacing:.08em}
+}
+@media(max-width:760px) {
+ [data-site=plano] .hamburguer {margin-left:auto}
+ [data-site=plano] .cabecalho forma-language {margin-left:3px}
+ [data-site=plano] .menu-aberto forma-language {grid-area:1/1;justify-self:center}
+ [data-site=plano] .edicao {gap:8px}
+}
+/* Apex */
+[data-site=motos] header {gap:clamp(4px,.8vw,20px)}
+[data-site=motos] header button {min-width:40px;min-height:44px}
+[data-site=motos] header nav a {display:flex;align-items:center;min-height:44px}
+@media(max-width:460px){
+ [data-site=motos] header {gap:0;padding-inline:3vw}
+ [data-site=motos] header button {min-width:clamp(30px,10vw,40px)}
+}
+@media(max-width:329px){
+ [data-site=motos] header .brand svg {display:none}
+}
+/* Barão */
+[data-site=barao] header :is(.tools button,.hamb) {min-width:40px;min-height:44px}
+[data-site=barao] header .tools {gap:4px}
+@media(max-width:540px){
+ [data-site=barao] header {padding:0 3vw;gap:4px}
+ [data-site=barao] header .logo {position:static;transform:none}
+ [data-site=barao] header .tools {gap:0}
+}
+@media(max-width:335px){
+ [data-site=barao] header .logo {font-size:17px;letter-spacing:.055em}
+ [data-site=barao] header .logo svg {display:none}
+}
+/* Númen */
+[data-site=impressao-3d] header :is(.account-link,.bag,#toggle) {min-width:40px;min-height:44px;justify-content:center;align-items:center}
+@media(max-width:420px){
+ [data-site=impressao-3d] header {padding-inline:3vw}
+ [data-site=impressao-3d] header .brand {font-size:clamp(16px,5vw,20px)}
+ [data-site=impressao-3d] header .brand img {width:26px}
+ [data-site=impressao-3d] header .shop-actions {gap:0}
+}
+@media(max-width:350px){
+ [data-site=impressao-3d] header .brand img {display:none}
+ [data-site=impressao-3d] header :is(.account-link,.bag,#toggle) {min-width:34px}
+ [data-site=impressao-3d] .actions {flex-wrap:wrap}
+ [data-site=impressao-3d] h1 {font-size:12vw}
+}
+/* A planta precisa poder encolher mesmo com nomes de disciplinas longos. */
+[data-site=plano] .caderno {grid-template-columns:minmax(0,1fr)}
+[data-site=plano] .planta :is(.ferramentas,.rodape,.prancha) {min-width:0}
+[data-site=plano] .planta .rodape {gap:2px}
+[data-site=plano] .editorial h1 span {letter-spacing:.84em}
+@media(max-width:365px){
+ [data-site=plano] .caderno {padding-inline:5px}
+ [data-site=plano] .rodape:has(#foco-rede:not([hidden])) {flex-wrap:wrap;justify-content:space-evenly}
+ [data-site=plano] .barra nav a {padding-inline:4px;font-size:10px}
+}
+[data-site=impressao-3d] .intro h1 em {max-width:100%;font-size:.82em}
+[data-site=impressao-3d] #oficina h2 em {font-size:.78em}
+header :is(.logo,.brand) {min-height:40px}
+
+
+/* Cores de navegação por marca. */
+html {--accent:#ddd;--surface:#101010;--thumb:#919191;scroll-padding-top:76px}
+[data-site=carros]{--accent:#ff7767;--surface:#090a0d;--thumb:#b54740}
+[data-site=brasa]{--accent:#e6bc80;--surface:#180d08;--thumb:#987349}
+[data-site=grao]{--accent:#ffca61;--surface:#241108;--thumb:#a96a2c}
+[data-site=plano]{--accent:#eee9db;--thumb:#8b877d}
+[data-site=motos]{--accent:#55aaff;--surface:#06080c;--thumb:#347dc5}
+[data-site=barao]{--accent:#e7c99e;--surface:#090909;--thumb:#a38360}
+[data-site=impressao-3d]{--accent:#acfa00;--surface:#080808;--thumb:#89bf25}
+html,dialog,dialog * {scrollbar-color:var(--thumb) var(--surface);scrollbar-width:thin}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-site=plano]),html[data-site=plano]:not(:has(.imersivo)){scroll-behavior:smooth}
+  :where(a,button,summary,[role=button]){transition:color .18s ease,background-color .18s ease,border-color .18s ease,opacity .18s ease,scale .18s ease}
+  :is(a,button,summary,[role=button]):not(:disabled):active {scale:.975}
+  .forma-nav {transition:transform .26s ease,background-color .22s ease}
+  #forma-contact,.forma-up {transition:color .2s,background-color .2s,scale .2s,box-shadow .2s}
+}
+@media(hover:hover) and (pointer:fine){
+  header :is(a,button):hover,footer :is(a,button):hover{color:var(--accent)}
+  #forma-contact:hover,.forma-up:hover {scale:1.06}
+  button:not(:disabled):hover {filter:brightness(1.09)}
+}
+@media(prefers-reduced-motion:reduce){
+ html,body,dialog {scroll-behavior:auto!important}
+ :is(a,button,header,.forma-up,#forma-contact){transition:none!important;animation:none!important}
+}
+.forma-spacer {flex:none}
+.forma-spacer[hidden]{display:none}
+html body header.forma-nav {
+  position:fixed;inset:0 0 auto;z-index:30;margin:0;width:100%;
+  background:var(--surface);color:#fff;padding-inline:var(--header-pad,5vw);
+  box-shadow:0 1px 0 #ffffff22
+}
+html body header.forma-out:not(:focus-within):not(.menu-aberto){transform:translateY(-105%);pointer-events:none}
+[data-site=forma]{--header-pad:2.4vw}
+[data-site=motos]{--header-pad:4vw}
+[data-site=plano] .cabecalho.forma-nav{height:clamp(74px,10svh,98px)}
+[data-site=plano] #inicio:has(.forma-nav){z-index:12}
+[data-site=plano] .cabecalho.menu-aberto.forma-nav {height:auto;max-height:100dvh;overflow:auto}
+@media(max-width:1000px){
+  html {--header-pad:3vw}
+  [data-site=forma] {--header-pad:clamp(10px,4vw,32px)}
+  [data-site=plano] .cabecalho.forma-nav:not(.menu-aberto){height:64px}
+}
+#forma-contact,footer .forma-up{
+  display:inline-grid;place-items:center;border-radius:50%;padding:0;line-height:1;
+  width:46px;height:46px;flex:none;text-decoration:none;box-sizing:border-box;
+  border:1px solid #ffffff50;letter-spacing:0;opacity:1
+}
+#forma-contact {
+  position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));
+  background:#117448;color:white;z-index:15;box-shadow:0 3px 16px #0004;touch-action:manipulation
+}
+#forma-contact svg {width:26px;height:26px;stroke:none}
+#forma-contact:hover {background:#0c8651}
+body:is(.imersivo,:has(dialog[open]),:has(.menu-aberto),:has(#toggle[aria-expanded=true])) #forma-contact {display:none}
+[data-site=barao] #wa{display:none}
+[data-site=barao] #shortcuts{justify-content:flex-start}
+[data-site=motos] .down {margin-right:60px}
+[data-site=impressao-3d] .controls{margin-right:60px}
+[data-site=forma] footer{
+  display:flex;align-items:center;gap:3vw;background:var(--surface);font-size:13px;
+  border-top:1px solid #ffffff30;padding:24px max(16px,3vw)
+}
+[data-site=forma] footer strong{font-size:22px;letter-spacing:-1px}
+[data-site=forma] footer span{color:#ccc}
+html body footer {position:relative;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+html body footer .forma-up{
+  position:absolute;right:max(76px,calc(76px + env(safe-area-inset-right)));
+  bottom:calc(16px + env(safe-area-inset-bottom));font:24px/1 Arial,sans-serif;
+  background:var(--surface);color:var(--accent);border:1px solid currentColor
+}
+html body footer .forma-up:hover{color:var(--surface);background:var(--accent)}
+html body footer :is(button,a):not(.forma-up){min-height:36px;align-content:center}
+[data-site=brasa] footer,[data-site=grao] footer,[data-site=barao] footer,[data-site=motos] footer,[data-site=impressao-3d] footer,[data-site=carros] footer{border-top:1px solid color-mix(in srgb,var(--accent) 36%,transparent)}
+@media(max-width:600px){
+  html body footer {row-gap:16px;overflow-wrap:anywhere}
+  #forma-contact{right:max(10px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px}
+  html body footer .forma-up{right:64px;bottom:calc(12px + env(safe-area-inset-bottom));width:44px;height:44px}
+  [data-site=forma] footer{justify-content:space-between}
+  [data-site=forma] footer span{font-size:11px}
+  [data-site=impressao-3d] .controls{margin-right:48px}
+}
+
+
+/* Mantém os atalhos separados dos títulos e dos controles de cada página. */
+forma-language {pointer-events:auto}
+html[data-site=forma] footer{padding:24px max(16px,3vw) calc(82px + env(safe-area-inset-bottom))}
+[data-site=forma] footer strong{display:flex;align-items:center;gap:10px}
+[data-site=forma] footer strong::before{content:"";background:url(favicon.svg) center/cover;width:34px;height:34px}
+[data-site=brasa] #inicio:has(.forma-nav),[data-site=grao] #inicio:has(.forma-nav),[data-site=carros] .hero:has(.forma-nav){z-index:12}
+[data-site=grao] #inicio:has(.forma-nav){position:relative}
+[data-site=plano] .menu-aberto .cabecalho.forma-nav {height:auto;max-height:100dvh;overflow:auto}
+[data-site=plano] .menu-aberto .cabecalho.forma-out{transform:none;pointer-events:auto}
+@media(max-width:760px) {
+ [data-site=plano] .editorial h1{padding-right:54px}
+ [data-site=plano] .cabecalho+.apresentacao{pointer-events:auto}
+ [data-site=plano] #inicio>.forma-spacer{display:none}
+ [data-site=brasa] #inicio .thumbs{right:clamp(64px,9vw,86px)}
+ [data-site=motos] .controls{max-width:calc(100vw - 90px)}
+}
+@media(max-width:360px){
+ [data-site=motos] .down {margin-right:42px}
+ [data-site=impressao-3d] .controls {gap:6px}
+}
+[data-site=plano] dialog.visita360[open]{max-height:100dvh}
+[data-site=carros] footer::before{content:'VÉRTICE MOTORS';font-weight:800;font-style:italic;letter-spacing:.055em;color:#fff}
+[data-site=carros] footer {gap:20px;flex-wrap:wrap}
+[data-site=plano] footer {margin-top:28px}
+[data-site=impressao-3d] footer .brand{color:#fff}
+[data-site=impressao-3d] footer .brand em{color:var(--accent)}
+
+html body footer .forma-up{right:max(16px,env(safe-area-inset-right))}
