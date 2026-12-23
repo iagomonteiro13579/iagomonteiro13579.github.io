@@ -1,6 +1,5 @@
 // Texto em português → inglês, espanhol. Nomes comerciais permanecem no original.
 window.formaCatalog = {
- "Simular atendimento hoteleiro":["Try the hotel chat","Simular atención hotelera"],
  "Simular retirada no balcão":["Simulate counter pickup","Simular recogida en el mostrador"],
  "Retirada simulada":["Pickup simulated","Recogida simulada"],
  "Nenhum pedido foi enviado ou cobrado.":["No order was sent or charged.","No se envió ningún pedido ni se realizó ningún cobro."],
