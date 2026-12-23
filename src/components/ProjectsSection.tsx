@@ -126,14 +126,6 @@ const ProjectsSection = () => (
       </article>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
-        <article className="hud-panel p-5 sm:p-7">
-          <a href="/lk/" className="block text-matrix-green">
-            <img alt="" className="w-full mb-5" width="1200" height="630" loading="lazy" src="/lk/capa.png" />
-            <h3 className="font-pixel text-sm">Aurea | Hotelaria LK</h3>
-            <p className="font-mono-term text-matrix-copy text-xl my-4">Compare diárias, peça um lanche e veja quando o atendimento automatizado passa a conversa para a recepção.</p>
-            <span className="font-pixel text-xs">Simular atendimento ↗</span>
-          </a>
-        </article>
         {projects.map((p) => (
           <article
             key={p.id}
