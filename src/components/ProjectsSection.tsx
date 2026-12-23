@@ -1,6 +1,16 @@
 import SectionHeader from "./SectionHeader";
 import { ExternalLink, Folder } from "lucide-react";
 
+const formaProjects = [
+  ["carros","Vértice Motors","Modelos e ângulos interativos"],
+  ["brasa","Brasa","Coleções e favoritos"],
+  ["grao","Grão","Cardápio e fidelidade"],
+  ["plano","Plano","Visitas virtuais em 360°"],
+  ["motos","Apex","Motocicletas com áudio"],
+  ["barao","Barão","Agendamento de serviços"],
+  ["impressao-3d","Númen 3D","Catálogo e orçamentos"],
+];
+
 const projects = [
   {
     id: "01",
@@ -92,8 +102,28 @@ const ProjectsSection = () => (
       <SectionHeader
         phase="FASE 04 // SYSTEM_MAP"
         title="PROJETOS.map"
-        subtitle="Selecione uma fase executável para inspecionar o código-fonte"
+        subtitle="Explore os projetos ao vivo ou consulte os repositórios"
       />
+
+      <article className="hud-panel p-5 sm:p-7 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-5 mb-5">
+          <div>
+            <h3 className="font-pixel text-matrix-green text-lg">Forma</h3>
+            <p className="font-mono-term text-matrix-copy text-xl mt-2">Sete sites demonstrativos em português, inglês e espanhol.</p>
+          </div>
+          <a className="font-pixel text-xs border border-matrix-green px-4 py-3 text-matrix-green hover:bg-matrix-green hover:text-black transition-colors" href="/f/">Explorar Forma</a>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {formaProjects.map(([slug, name, detail]) => (
+            <a key={slug} href={`/f/${slug}/`} className="block group border border-matrix/40 hover:border-matrix-green transition-colors overflow-hidden">
+              <img alt="" loading="lazy" width="1200" height="630" src={`/f/${slug}/compartilhar.png`} className="w-full h-auto" />
+              <div className="p-3 font-mono-term text-lg text-matrix-copy">
+                <strong className="block text-matrix-green">{name}</strong>{detail}
+              </div>
+            </a>
+          ))}
+        </div>
+      </article>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
         {projects.map((p) => (

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR" data-site="forma">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Forma">
+<meta property="og:title" content="Forma — Sete projetos de Iago Monteiro">
+<meta property="og:description" content="Explore sete projetos de design e desenvolvimento web.">
+<meta property="og:url" content="https://iagomonteiro13579.github.io/f/">
+<meta property="og:image" content="https://iagomonteiro13579.github.io/f/compartilhar.png">
+<meta property="og:image:alt" content="Forma — Portfólio de projetos">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iagomonteiro13579.github.io/f/compartilhar.png">
+<script defer src="interacao.js"></script>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Forma — Iago Monteiro</title>
+<link rel="stylesheet" href="estilo.css?v=58">
+<link rel="stylesheet" href="adaptacao.css">
+<script defer src="traducoes.js"></script>
+<script defer src="idiomas.js"></script>
+<header>
+  <h1><svg aria-hidden="true" viewBox="0 0 42 32" fill="currentColor"><path d="M0 32 12 0h8L8 32zm11 0L23 0h8L19 32zm11 0L34 0h8L30 32z"/></svg>Forma<sup>®</sup></h1>
+  <p>Portfólio <span>/</span> Projetos selecionados</p>
+  <nav aria-label="Visualização">
+    <button aria-label="Banners" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="grade" fill="currentColor" stroke="none" d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/><path class="faixas" d="M4 4v16M9 4v16M15 4v16M20 4v16" stroke-width="3"/></svg></button>
+    <button aria-label="Lista" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </nav>
+</header>
+<main>
+<a href="carros/" style="--foto:url(carros/fotos/aventador.webp)">
+  <span class="num">01</span>
+  <div><small>Automóveis</small><h2>Vértice</h2></div>
+  <span class="go"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+</a>
+<a href="brasa/" style="--foto:url(img/3.webp)">
+  <span class="num">02</span>
+  <div><small>Tabacaria</small><h2>Brasa</h2></div>
+  <span class="go"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+</a>
+<a href="grao/" style="--foto:url(img/6.webp)">
+  <span class="num">03</span>
+  <div><small>Cafeteria</small><h2>Grão</h2></div>
+  <span class="go"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+</a>
+<a href="plano/" style="--foto:url(img/5.webp)">
+  <span class="num">04</span>
+  <div><small>Arquitetura</small><h2>Plano</h2></div>
+  <span class="go"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+</a>
+<a href="motos/" style="--foto:url(motos/8.webp);--foco:72% 50%">
+  <span class="num">05</span>
+  <div><small>Motocicletas</small><h2>Apex</h2></div>
+  <span class="go"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+</a>
+<a class="barao" href="barao/" style="--foco:48% 52%;--foto:url(img/barao-couro-verde.webp)">
+  <span class="num">06</span>
+  <div><small>Barbearia</small><h2>Barão</h2></div>
+  <span class="go"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+</a>
+<a class="numen" href="impressao-3d/" style="--foto:url(img/numen-vaso-verde.webp);--foco:49% 41%">
+  <span class="num">07</span>
+  <div><small>Impressão 3D</small><h2>Númen</h2></div>
+  <span class="go"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+</a>
+</main>
+<footer><strong>Forma®</strong><span>Iago Monteiro · Demonstrações</span></footer>
+<script>
+const modos = document.querySelectorAll('button')
+modos.forEach((botao, i) => botao.onclick = () => {
+  document.querySelector('main').classList.toggle('lista', i === 1)
+  modos.forEach(b => b.setAttribute('aria-pressed', b === botao))
+})
+</script>
+</html>

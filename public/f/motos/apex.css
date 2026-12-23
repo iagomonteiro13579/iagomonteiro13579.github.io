@@ -1,0 +1,139 @@
+html{--gold:#559eff;--head:76px;--edge:6vw}
+body,header,.hero{background:#06080c}
+header{border-bottom:1px solid #ffffff21;gap:26px}
+header button{position:relative;place-items:center;min-width:26px;height:40px}
+header button svg{width:22px;height:22px}
+#bag b:not(:empty){position:absolute;right:-7px;top:1px;background:#1971e5;color:white;border-radius:50%;font-size:10px;width:17px;line-height:17px}
+.saved svg,[aria-pressed=true].like svg{fill:var(--gold);stroke:var(--gold)}
+.bmw{display:block;width:158px}
+.stage:before{display:none}
+h1{font:700 clamp(60px,7.4vw,154px)/1 'Manrope Variable',Arial;letter-spacing:-.075em;margin:20px 0 12px}
+#trim{font-size:clamp(14px,1.35vw,26px);letter-spacing:.18em}
+.actions,.actions button,.buy,.like,.primary,.google,#sort,.item,.item button{display:flex;align-items:center}
+.actions{gap:18px;margin-top:36px}
+.actions button,.primary,.google{font-size:14px;font-weight:700;text-transform:none;letter-spacing:0;justify-content:center;gap:12px}
+.more{background:white;color:#080b10;border-radius:40px;padding:16px 23px;margin:0}
+.more:hover{background:#cee2ff;color:#0b0c10}
+.more svg,#sound svg{width:20px;height:20px}
+#sound svg,#sound[aria-pressed=true]{color:var(--gold)}
+.like{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff54;justify-content:center}
+.like svg{width:20px}
+.controls button{border-radius:50%}
+#pause{border:0;font-size:12px}
+#sort{gap:15px;margin:0 0 36px;flex-wrap:wrap}
+select,#reset{background:none;color:#17191b;font:600 14px 'Manrope Variable';padding:11px 18px;border:1px solid #c9cbd0;border-radius:5px}
+#reset{border:none;text-decoration:underline}
+#grid{grid-template-columns:repeat(3,1fr)}
+.tile{position:relative}
+.tile>button:first-child{width:100%}
+#grid .like{position:absolute;top:12px;right:12px;color:white;background:#0006}
+#grid img,#panel img{object-position:93% center}
+#grid span{font:750 29px 'Manrope Variable';letter-spacing:-.055em}
+#grid strong{display:block;color:#111;font-size:20px;margin-top:8px}
+footer{flex-wrap:wrap;align-items:flex-start;gap:28px;line-height:1.9;color:#c7cbd1;padding-block:64px}
+footer h3{color:white;font-size:17px}
+footer p{width:100%;border-top:1px solid #ffffff29;padding-top:24px;color:#a2a7b2}
+footer p a{text-decoration:underline}
+dialog{background:#101318;border:1px solid #ffffff24;border-radius:14px;max-width:540px}
+dialog::backdrop{backdrop-filter:blur(5px)}
+#close{border-radius:50%;background:#0a0e14cf}
+dialog h2{font:750 clamp(30px,4vw,44px)/1.05 'Manrope Variable';letter-spacing:-.045em;text-transform:none}
+dialog small{font-size:11px}
+#panel img{aspect-ratio:2.15}
+.info{padding-top:24px}
+#panel strong{font-size:21px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-block:1px solid #ffffff26;padding-block:20px}
+dt{font-size:12px;color:#adb3bf}
+dd{margin:3px 0 0;font-weight:650}
+.buy{gap:12px;margin-block:22px 8px}
+.primary,.google{background:#1765ce;color:white;border-radius:40px;min-height:49px;padding-inline:18px;margin:20px 0;width:100%}
+.primary:hover{background:#1c72ed;color:white}
+.buy .primary{flex:1;margin:0}
+.google{color:#16191e;background:white}
+.google b{font:900 22px Arial;color:#1967df}
+.item{justify-content:space-between;border-bottom:1px solid #ffffff2b;padding-block:16px;gap:14px}
+.item button{text-align:left;gap:14px;font-weight:700}
+.item button:last-child{font-size:22px;padding:7px}
+.item em{display:block;font-size:13px;color:#b5c3d7;margin-top:7px;font-style:normal}
+#panel .item img{width:32%;aspect-ratio:1.4;border-radius:5px}
+#panel .row{font-size:11px}
+@media(max-width:1100px){
+ .actions{gap:12px}.actions button{font-size:12px;gap:7px}.more{padding:12px 15px}
+ #grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){header{gap:14px}.brand{font-size:20px}}
+@media(max-aspect-ratio:1/1){
+ .actions{margin-top:18px}.bmw{width:118px}
+ h1{font-size:min(13vw,8svh);margin:12px 0 6px}
+ .stage{top:61%}
+ #trim{font-size:12px}
+ .actions .like{width:37px;height:37px}
+}
+@media(max-width:650px){
+ html{--head:64px}
+ header{padding:0 4vw;gap:10px}
+ header button svg,.menu svg{width:19px}
+ .brand{font-size:17px;gap:4px}.brand svg{width:25px}
+ #grid{grid-template-columns:1fr}
+ #sort{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ select,#reset{min-width:0;padding:10px 7px;font-size:13px}
+ .actions{gap:12px}
+ .actions button{font-size:12px}
+ .more{padding:11px 14px}
+ #pause{width:26px}
+ .controls{gap:9px}
+ .down{gap:0}
+ #panel .item img{width:29%}
+}
+@media(max-width:365px){.actions{gap:6px}.actions button{font-size:11px}.more{padding:10px}.track{width:10vw}header{gap:6px}}
+@media(min-aspect-ratio:1/1) and (max-width:1000px){.actions{flex-wrap:wrap;max-width:35vw}.copy h1{font-size:6.3vw}}
+
+.outgoing{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% center;mask-image:linear-gradient(transparent,#000 7%,#000 90%,transparent);pointer-events:none;z-index:-1}
+
+#partCard.inside{width:min(342px,93vw);padding:15px;background:#101216}
+#partCard .component{float:left;width:46%;aspect-ratio:1.5;object-fit:contain;border-radius:6px;margin-right:12px}
+#partCard.inside small{letter-spacing:.04em;font-size:10px;gap:6px}
+#partCard.inside small:before{display:none}
+#partCard.inside h3{font-size:17px}
+.specs{display:flex;justify-content:space-around;margin:12px 0 7px;border-block:1px solid #ffffff2a;padding:9px 0;font-size:13px}
+.source{color:#afb9c8;font-size:11px}
+.source a{color:#86baff}
+#partCard.inside.compact{width:min(400px,94%);padding:12px}
+#partCard.inside.compact .component{width:38%}
+#partCard.inside.compact .specs{margin:6px 0;padding:6px 0}
+@media(max-height:670px){#partCard.inside.compact p{font-size:12px}}
+#estudio{padding:6vw;display:grid;grid-template-columns:1.55fr 1fr;gap:6vw;align-items:center;background:#090b0e;color:white}
+#estudio h2{font-size:clamp(34px,4vw,76px);margin:12px 0;line-height:1}
+#estudio p{color:#c7c9cc;line-height:1.55}
+#estudio dl div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #fff3}
+#estudio dd{font-weight:600}
+#estudio .credit{font-size:12px}
+#estudio a{color:white}
+#estudio .enlarge{width:100%;position:relative;display:block;padding:0}
+.enlarge span{position:absolute;right:12px;bottom:12px;background:#080a0ebd;padding:8px;color:white}
+#estudio img{display:block;width:100%;aspect-ratio:1.5;object-fit:contain;background:black}
+.angles{display:flex;gap:10px;margin-top:12px}
+.angles button{flex:1;min-width:0;opacity:.68;padding:0 0 7px;font-size:12px}
+.angles button[aria-pressed=true]{opacity:1;border-bottom:2px solid white}
+#estudio .angles img{aspect-ratio:2;margin-bottom:7px}
+#ampliacao{background:#050609;color:white;margin:auto;padding:0;width:96vw;max-width:96vw;height:92svh;max-height:92svh;border:0}
+#ampliacao img{width:100%;height:100%;object-fit:contain}
+#ampliacao button{position:absolute;top:50%;left:10px;background:#15181dcc;color:white;font-size:22px;width:44px;height:44px;border-radius:50%}
+#ampliacao button:last-child,#ampliacao .exit{left:auto;right:10px}
+#ampliacao .exit{top:10px}
+@media(max-width:800px){#estudio{grid-template-columns:1fr;padding:40px 5vw}}
+#estudio dl{display:block}#estudio dl div{gap:16px;align-items:baseline}#estudio dd{text-align:right}
+.track:before{width:calc(100% / 9)}#sound[hidden]{display:none}#filters{flex-wrap:wrap}
+#grid picture{display:block;overflow:hidden}
+#grid picture img{transform-origin:66% center}
+@media(hover:hover) and (pointer:fine){
+ #grid button:hover picture img{transform:scale(1.065)}
+ #grid button:hover i{color:#1767ce}
+}
+#grid button:focus-visible picture img{transform:scale(1.065)}
+@media(prefers-reduced-motion:no-preference){
+ #grid picture img{transition:transform .6s}
+}
+@media(prefers-reduced-motion:reduce){
+ #grid button:is(:hover,:focus-visible) picture img{transform:none;filter:brightness(1.08)}
+}

@@ -70,9 +70,7 @@ const BootScreen = ({ onEnter }: BootScreenProps) => {
               ▶ ENTER THE SYSTEM
             </button>
 
-            <p className="font-mono-term text-sm text-matrix-dim mt-4">
-              press button to continue_
-            </p>
+            <div><a className="font-mono-term text-xl text-matrix-green underline underline-offset-4" href="/f/">Explorar os 7 sites do Forma</a></div>
           </div>
         )}
       </div>

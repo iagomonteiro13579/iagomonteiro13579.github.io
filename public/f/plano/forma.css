@@ -1,0 +1,43 @@
+/* Gramática visual da Forma. A prancha conserva a convenção de desenho azul. */
+:root{color-scheme:dark;--papel:#101010;--tinta:#faf9f6;--fraco:#bcbcbc;--traco:#414141;--painel:#101010f2;--hover:#2a2a2a;font-family:"Manrope Variable",sans-serif}
+:focus-visible,.duas:has(:focus-visible),.tour .janela canvas:focus-visible{outline-color:var(--tinta)}
+:is(.marca,.simbolo) img,.menu-aberto .simbolo img{filter:brightness(0) invert(1)}
+#inicio,.menu-aberto .cabecalho{background:var(--papel);color:var(--tinta)}
+#inicio .destaques,.capa,.vista{background:var(--hover)}
+.titulo em{font-family:inherit;font-weight:360;letter-spacing:-.055em;word-spacing:.095em}
+.edicao{text-shadow:none}
+.edicao a,.botoes button{background:#10101055;border-color:#faf9f664}
+.botoes button:hover,.acoes a:hover,.modos button:hover{background:var(--hover)}
+.retorno:hover,.edicao a:hover,.explorar,.modos button[aria-pressed=true],.cartao:is(:hover,:focus-visible) .seta{color:var(--papel);background:var(--tinta)}
+.explorar:hover{background:#dbdbdb}
+.passador a:hover{color:var(--fraco)}
+.capa:after{background:linear-gradient(transparent 45%,#0001 56%,#000b)}
+@media(max-width:760px){.destaques:after{background:linear-gradient(#0008,transparent 30%,transparent 46%,#0006 64%,#000c)}}
+.explorador{--verde:var(--tinta);--sombra:0 0 0 1px #faf9f623,0 2px 12px #0002}
+.explorador :is(button,a,summary):hover{background:var(--hover);color:var(--tinta)}
+.explorador :is(button,a):focus-visible{outline-color:currentColor}
+.explorador :is(select,input){accent-color:var(--tinta)}
+.explorador select{background:var(--papel);color:var(--tinta)}
+.montar,.tour,.tour .janela,.carregando,.aviso-ponto,.cinema,.cinema::backdrop{background:var(--papel)}
+.aviso-ponto,.cinema{color:var(--tinta)}
+.comparador::backdrop,.duas span,.janela span{background:#101010d9}
+.duas i{color:var(--papel)}
+.ferramentas,.ajustes,.zoom,.painel-montar,.folha,.mini,.guia,.trilha,.dica,.tour .tipos-visita{background:var(--painel)}
+.explorador .barra nav a[aria-current],.explorador .camadas[open] summary,.explorador .trilha button[aria-pressed=true],
+.explorador .tipos-visita button[aria-pressed=true],#tocar,#guiar,.cinema .enquadrar[aria-pressed=true],.cinema .visitar{background:var(--tinta);color:var(--papel)}
+#tocar:hover,#guiar:hover,.cinema .visitar:hover{background:#ddd;color:var(--papel)}
+.tour .andamento{background:var(--tinta);opacity:.72}
+.tour .direcional,.cinema button{background:#101010aa}
+.tour .direcional button:active{background:var(--tinta);color:var(--papel)}
+.tour .trilha{scrollbar-color:#777 transparent}
+.planta .lista-ambientes small{color:var(--fraco)}
+.planta .lista-ambientes .ativa{background:#074997}
+.planta .lista-ambientes .ativa small{color:var(--tinta)}
+.planta .lista-ambientes .ativa span{background:#faf9f6;color:#074997}
+.explorador .planta .camadas[open] summary,.planta .camadas summary:hover{color:#074997;background:#faf9f6}
+.planta .rodape button:not(:disabled):hover{background:#ffffff20}
+.explorador .mini .desenho{background:#faf9f6;border-radius:6px}
+.mini .zonas [data-sala]{fill:#e5e5e5;stroke:#888}
+.mini .zonas [data-sala].ativa{fill:#8ab6dc}
+.mini #camera :is(path,circle){fill:#074997}
+.explorador :is(.tipos-visita button,.guia button,.trilha button,.barra nav a,.mini):focus-visible{outline:2px solid currentColor;outline-offset:-4px}
