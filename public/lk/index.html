@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Aurea · Atendimento hoteleiro LK</title>
+<meta property="og:title" content="Aurea · Experimente o atendimento hoteleiro LK">
+<meta property="og:image" content="https://iagomonteiro13579.github.io/lk/capa.png">
+<meta name="description" content="Simule uma conversa com a recepção, da escolha do quarto ao pedido de um lanche.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23081812'/%3E%3Cpath d='M7 28L18 7L29 28M11 21H25' stroke='%2364fb9a' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../f/manrope/index.css">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:radial-gradient(ellipse at 75% 50%,#154631,transparent 57%),#081812;color:#f7fff9;font:16px/1.55 "Manrope Variable",sans-serif;--lime:#64fb9a;max-width:1230px;padding:0 5vw}
+nav,header,footer,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:22px 0;border-bottom:1px solid #ffffff26}b{color:var(--lime);font-size:28px;letter-spacing:-1.4px}
+button,select{cursor:pointer;font:inherit;font-size:14px;font-weight:700;border:1px solid #43725d;background:#102c21;color:#edfff4;padding:10px 15px;border-radius:24px;transition:.2s}
+button:hover,select:hover{background:#24533e;border-color:var(--lime)}button:active{transform:scale(.97)}:focus-visible{outline:3px solid #ffdb98;outline-offset:2px}
+main{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;min-height:calc(100svh - 165px);padding:42px 0}
+small{font-size:12px;letter-spacing:2px;color:var(--lime);font-weight:750;text-transform:uppercase}
+h1{font:normal clamp(50px,5.5vw,82px)/1.02 Georgia,serif;letter-spacing:-.052em;margin:24px 0}em{color:var(--lime)}p{color:#c5d8cf;max-width:420px}
+aside{background:#10291f;border:1px solid #47705e;border-radius:28px;overflow:hidden;box-shadow:0 25px 65px #0004}
+header{padding:20px;background:#17392d}header strong{flex:1;line-height:1.3}header span{display:block;font-size:12px;font-weight:500;color:#bcdbcb;margin-top:4px}
+i{font:23px Georgia;background:var(--lime);color:#092015;border-radius:50%;padding:9px;letter-spacing:-1px}
+#log{height:clamp(255px,41svh,435px);overflow:auto;scrollbar-color:#488569 transparent;padding:18px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:90%;align-self:flex-start;background:#234837;padding:13px 17px;border-radius:18px 18px 18px 3px;white-space:pre-line;font-size:15px}
+.mine{align-self:flex-end;background:var(--lime);color:#081812;border-radius:18px 18px 3px 18px}
+#options{display:flex;gap:8px;flex-wrap:wrap;padding:16px;border-top:1px solid #ffffff20}
+#options button:first-child{background:var(--lime);color:#081812}#options button:hover{filter:brightness(1.1)}
+footer{padding:18px 0;border-top:1px solid #ffffff26;font-size:13px;color:#bcd1c5}a{color:var(--lime);white-space:nowrap}
+@media(max-width:820px){main{display:block;padding:20px 0;min-height:0}section,aside{max-width:560px;margin:auto}section p,section svg{display:none}h1{font-size:clamp(27px,7vw,41px);margin:6px 0 20px}nav{padding:10px 0}header{padding:13px;gap:8px}header button{padding:9px;font-size:12px}#options{padding:12px;gap:6px}#options button{font-size:13px;padding:11px}#log{padding:12px;height:clamp(210px,34svh,360px)}.msg{font-size:14px}footer{align-items:start;flex-wrap:wrap}small{font-size:10px}}
+</style>
+<nav><b>Aurea</b><select aria-label="Idioma"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select></nav>
+<main><section><small></small><h1></h1><p></p>
+<svg viewBox="0 0 500 124" aria-hidden="true" fill="none" stroke="#64fb9a" opacity=".62"><path d="M0 90H500M18 98H250M303 98H455M67 106H187M230 106H374M124 114H237M10 90Q42 72 75 81L121 60L174 90M286 90Q348 53 387 73T490 90"/><path d="M36 71a40 40 0 1 1 78 -13M174 90V22L284 5V90M284 5L320 23V81M192 20V90M265 8V90M174 38L284 24L320 38M174 55L284 44L320 53M174 72L284 65L320 68M210 90V23M229 90V20M247 90V17M300 16V90"/></svg></section>
+<aside><header><i>LK</i><strong>Aurea<span></span></strong><button id="reset"></button></header><div id="log" role="log" tabindex="0"></div><div id="options"></div></aside></main>
+<footer><a href="../f/">← Forma</a><div id="notice"></div></footer>
+<script>
+const $=s=>document.querySelector(s),langs=['pt','en','es'],sel=$('select'),log=$('#log')
+try{if(langs.includes(localStorage.formaLang))sel.value=localStorage.formaLang}catch{}
+const t=s=>s.split('|')[langs.indexOf(sel.value)]
+let nights,history=[]
+function bubble(text,mine=false){
+ const div=document.createElement('div')
+ div.className=mine?'msg mine':'msg'
+ div.textContent=text
+ log.append(div)
+}
+function render(){
+ const menu=['rooms','food','faq','human'],back=['home']
+ const total=nights*480
+ const steps={
+ home:['Olá! Sou a Aurea, assistente virtual da LK. Como posso ajudar?|Hi! I’m Aurea, LK’s virtual assistant. How can I help?|¡Hola! Soy Aurea, asistente virtual de LK. ¿En qué puedo ayudarte?',...menu],
+ rooms:['Quantas noites para duas pessoas a partir de amanhã?|How many nights for two, starting tomorrow?|¿Cuántas noches para dos personas desde mañana?','one','two'],
+ dates:['Tenho duas opções para essas datas. O café da manhã está incluído nas duas.|I have two options for those dates. Both include breakfast.|Tengo dos opciones para esas fechas. Ambas incluyen desayuno.','sea','city'],
+ sea:[`Vista para o mar · ${nights} × R$ 480 = R$ ${total}. Quer simular a reserva?|Sea view · ${nights} × R$ 480 = R$ ${total}. Simulate booking?|Vista al mar · ${nights} × R$ 480 = R$ ${total}. ¿Simulamos la reserva?`,'confirm','rooms'],
+ city:[`Vista urbana · ${nights} × R$ 340 = R$ ${340*nights}. Quer simular a reserva?|City view · ${nights} × R$ 340 = R$ ${340*nights}. Simulate booking?|Vista urbana · ${nights} × R$ 340 = R$ ${340*nights}. ¿Simulamos la reserva?`,'confirm','rooms'],
+ confirm:['Simulação concluída. Nenhuma reserva ou cobrança foi feita.|Simulation complete. No booking or charge was made.|Simulación finalizada. No se hizo ninguna reserva ni cobro.',...back],
+ food:['São 20h na simulação. O serviço de quarto está aberto. O que deseja?|It’s 8 pm in this demo. Room service is open. What would you like?|Son las 20 h en la demo. El servicio de habitaciones está abierto. ¿Qué deseas?','sandwich','juice','allergy'],
+ sandwich:['Sanduíche · R$ 32. Deseja simular o pedido?|Sandwich · R$ 32. Simulate order?|Sándwich · R$ 32. ¿Simulamos el pedido?','order','allergy'],
+ juice:['Suco de laranja · R$ 12. Deseja simular o pedido?|Orange juice · R$ 12. Simulate order?|Zumo de naranja · R$ 12. ¿Simulamos el pedido?','order','allergy'],
+ order:['Pedido simulado. Nada foi enviado à cozinha ou lançado na conta.|Order simulated. Nothing was sent to the kitchen or charged.|Pedido simulado. No se envió a cocina ni se cobró.',...back],
+ faq:['Sobre o que quer saber?|What would you like to know?|¿Qué quieres saber?','wifi','breakfast','human'],
+ wifi:['O Wi-Fi está incluído na diária. Consulte as instruções no quarto.|Wi-Fi is included. See the instructions in your room.|El wifi está incluido. Consulta las instrucciones en tu habitación.',...back],
+ breakfast:['Neste exemplo, servimos o café das 7h às 10h no térreo.|In this demo, breakfast runs from 7 to 10 am on the ground floor.|En este ejemplo, el desayuno se sirve de 7 a 10 en la planta baja.',...back],
+ allergy:['Vou pausar o pedido para a recepção conferir os ingredientes e o risco de contato cruzado com a cozinha. Este encaminhamento é simulado.|I’ll pause the order so reception can check ingredients and cross-contact with the kitchen. This handoff is simulated.|Pauso el pedido para que recepción consulte los ingredientes y el riesgo de contacto cruzado con cocina. La derivación es simulada.',...back],
+ human:['A recepção assumiria a conversa com o histórico. Nesta demonstração, nada é enviado.|Reception would take over with the chat history. Nothing is sent in this demo.|Recepción continuaría con el historial. En esta demo no se envía nada.',...back]
+ }
+ const labels={rooms:'Consultar quartos|Find rooms|Ver habitaciones',one:'1 noite|1 night|1 noche',two:'2 noites|2 nights|2 noches',sea:'Mar · R$ 480|Sea · R$ 480|Mar · R$ 480',city:'Cidade · R$ 340|City · R$ 340|Ciudad · R$ 340',confirm:'Simular reserva|Simulate booking|Simular reserva',food:'Serviço de quarto|Room service|Servicio de habitaciones',sandwich:'Sanduíche|Sandwich|Sándwich',juice:'Suco|Juice|Zumo',order:'Simular pedido|Simulate order|Simular pedido',allergy:'Tenho uma alergia|I have an allergy|Tengo una alergia',faq:'Dúvidas|Questions|Preguntas',wifi:'Wi-Fi',breakfast:'Café da manhã|Breakfast|Desayuno',human:'Falar com a recepção|Talk to reception|Hablar con recepción',home:'Voltar ao início|Back to start|Volver al inicio'}
+ const id=history.at(-1)||'home'
+ if(id==='one'||id==='two')nights=id==='one'?1:2
+ const [reply,...keys]=steps[id==='one'||id==='two'?'dates':id]
+ bubble(t(reply))
+ if(['allergy','human'].includes(id))log.lastChild.id='handoff'
+ $('#options').replaceChildren(...keys.map(k=>{
+ const btn=document.createElement('button');btn.id=k;btn.textContent=t(labels[k])||labels[k]
+ btn.onclick=()=>{if(k==='home')return reset();bubble(btn.textContent,true);history.push(k);render();$('#options button').focus({preventScroll:true})}
+ return btn
+ }))
+ log.scrollTop=log.scrollHeight
+}
+function reset(){
+ document.documentElement.lang=sel.value
+ $('small').textContent=t('LK · Hotelaria · Demo|LK · Hospitality · Demo|LK · Hotelería · Demo')
+ $('h1').innerHTML=t('Uma conversa,<br><em>da reserva à estadia.</em>|One chat,<br><em>from booking to stay.</em>|Una conversación,<br><em>de la reserva a la estancia.</em>')
+ $('p').textContent=t('Escolha uma resposta e veja como a Aurea consulta diárias, recebe pedidos e chama a recepção quando precisa de ajuda.|Choose a reply to see how Aurea checks rates, takes orders and brings in reception when needed.|Elige una respuesta y descubre cómo Aurea consulta tarifas, toma pedidos y deriva consultas a recepción.')
+ $('header span').textContent=t('Atendimento simulado|Simulated chat|Chat simulado')
+ $('#reset').textContent=t('Reiniciar|Restart|Reiniciar')
+ $('#notice').textContent=t('Demonstração independente com dados fictícios. Sem reservas ou cobranças reais.|Independent demo with fictional data. No real bookings or charges.|Demo independiente con datos ficticios. Sin reservas ni cobros reales.')
+ history=[];log.replaceChildren();render()
+}
+$('#reset').onclick=reset
+sel.onchange=()=>{try{localStorage.formaLang=sel.value}catch{}reset()}
+reset()
+</script></html>
