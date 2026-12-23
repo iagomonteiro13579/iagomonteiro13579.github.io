@@ -1,4 +1,4 @@
-@import "/manrope/index.css";
+@import "../manrope/index.css";
 *{box-sizing:border-box}
 :root{--pad:5vw;--line:#ffffff35;--dim:#b5b8c0;color-scheme:dark;scroll-behavior:smooth}
 body{margin:0;background:#090a0d;color:#fafafa;font:500 15px "Manrope Variable",Arial,sans-serif}
