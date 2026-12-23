@@ -1,4 +1,4 @@
-@import "/manrope/index.css";
+@import "./manrope/index.css";
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:#faf9f6;font-family:"Manrope Variable",sans-serif;--bar:clamp(72px,9vh,100px)}
 header,nav,h1,button,.go{display:flex;align-items:center}
