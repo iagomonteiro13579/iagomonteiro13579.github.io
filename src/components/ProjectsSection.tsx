@@ -38,8 +38,7 @@ const projects = [
     stack: ["Go", "Java", "Android", "Windows", "Wi-Fi"],
     problem:
       "O celular vira teclado e touchpad para um PC com Windows. Pelo aplicativo Android ou pelo navegador, é possível digitar, mover o cursor e controlar o zoom pela rede Wi-Fi local.",
-    link: "#contato",
-    action: "Falar sobre o projeto",
+    link: "https://github.com/iagomonteiro13579/celular-periferico",
     difficulty: "★★★★★",
   },
 
@@ -112,7 +111,7 @@ const ProjectsSection = () => (
         {projects.map((p) => (
           <article
             key={p.id}
-            className="hud-panel p-5 sm:p-6 group hover:border-matrix-green transition-all hover:translate-y-[-3px] hover:[box-shadow:var(--glow-md)]"
+            className="hud-panel flex flex-col p-5 sm:p-6 group hover:border-matrix-green transition-all hover:translate-y-[-3px] hover:[box-shadow:var(--glow-md)]"
           >
             <header className="flex items-start gap-3 mb-4">
               <Folder
@@ -152,20 +151,22 @@ const ProjectsSection = () => (
               ))}
             </div>
 
-            <a
-              href={p.link}
-              target={p.link.startsWith("#") ? undefined : "_blank"}
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-pixel text-[11px] sm:text-xs text-matrix-green border-b border-matrix-green/40 hover:border-matrix-green pb-1 glitch-hover"
-            >
-              {p.action ?? "EXEC ./github"} {!p.link.startsWith("#") && <ExternalLink className="w-3 h-3" aria-hidden />}
-            </a>
-            {p.repository && (
-              <a href={p.repository} target="_blank" rel="noopener noreferrer"
-                className="ml-4 inline-flex items-center gap-2 font-pixel text-[11px] text-matrix-green underline underline-offset-4">
-                GitHub <ExternalLink className="w-3 h-3" aria-hidden />
+            <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a
+                href={p.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-pixel text-[11px] sm:text-xs text-matrix-green border-b border-matrix-green/40 hover:border-matrix-green pb-1 glitch-hover"
+              >
+                {p.action ?? "EXEC ./github"} <ExternalLink className="w-3 h-3" aria-hidden />
               </a>
-            )}
+              {p.repository && (
+                <a href={p.repository} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-pixel text-[11px] text-matrix-green underline underline-offset-4">
+                  GitHub <ExternalLink className="w-3 h-3" aria-hidden />
+                </a>
+              )}
+            </div>
           </article>
         ))}
       </div>

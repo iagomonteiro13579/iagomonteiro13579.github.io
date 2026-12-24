@@ -279,6 +279,9 @@ function translate(){
   document.title = 'Museu Histórico de São José | ' + t('Demonstração de portfólio · Iago Monteiro');
   for(const [node, original] of nodes) node.data = original.replace(original.trim(), t(original.trim()));
   for(const [el, label] of labels) el.setAttribute('aria-label', t(label));
+  select.setAttribute('aria-label', lang === 'en' ? 'Language' : 'Idioma');
+  document.querySelector('.lang-full').textContent = select.selectedOptions[0].text;
+  document.querySelector('.lang-short').textContent = lang.toUpperCase();
   playback();
   changeSlide(slide);
 }
