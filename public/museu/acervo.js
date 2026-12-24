@@ -222,12 +222,15 @@ const words = {
     "es": "De la rueda del alfarero al baile de cintas, descubra la historia de São José a través de quienes recrearon en miniatura la vida cotidiana de la ciudad."
   }
 };
-const select = document.querySelector('.language-picker select');
+const picker = document.querySelector('.language-picker');
+const panel = byId('languages');
+const choices = [...panel.querySelectorAll('[data-locale]')];
+let locale = 'pt';
 const hero = document.querySelector('.hero-video');
 const play = document.querySelector('.hero-play');
 const film = byId('film');
 const intro = film.querySelector('video');
-const t = text => words[text]?.[select.value] || text;
+const t = text => words[text]?.[locale] || text;
 const labels = [...document.querySelectorAll('[aria-label]')].map(el => [el, el.getAttribute('aria-label')]);
 const nodes = [];
 const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -274,24 +277,64 @@ byId('back').onclick = () => changeSlide(slide-1);
 byId('forward').onclick = () => changeSlide(slide+1);
 byId('start').onclick = () => show(slide);
 function translate(){
-  const lang = select.value;
+  const lang = locale;
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
   document.title = 'Museu Histórico de São José | ' + t('Demonstração de portfólio · Iago Monteiro');
   for(const [node, original] of nodes) node.data = original.replace(original.trim(), t(original.trim()));
   for(const [el, label] of labels) el.setAttribute('aria-label', t(label));
-  select.setAttribute('aria-label', lang === 'en' ? 'Language' : 'Idioma');
-  document.querySelector('.lang-full').textContent = select.selectedOptions[0].text;
+  const title = lang === 'en' ? 'Language' : 'Idioma';
+  const selected = choices.find(button => button.dataset.locale === lang);
+  byId('lang-title').textContent = title;
+  picker.setAttribute('aria-label', title + ', ' + selected.textContent);
+  choices.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+  document.querySelector('.lang-full').textContent = selected.textContent;
   document.querySelector('.lang-short').textContent = lang.toUpperCase();
   playback();
   changeSlide(slide);
 }
 try {
   const lang = localStorage.getItem('museu-language');
-  if (['en','es'].includes(lang)) select.value = lang;
+  if (['en','es'].includes(lang)) locale = lang;
 } catch {}
-select.onchange = () => {
-  translate();
-  try {localStorage.setItem('museu-language',select.value)} catch {}
-};
+function setPicker(open, restoreFocus = false) {
+  panel.hidden = !open;
+  picker.setAttribute('aria-expanded', String(open));
+  if (open) {
+    menu(false);
+    panel.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  } else if (restoreFocus) {
+    picker.focus({preventScroll:true});
+  }
+}
+picker.onclick = () => setPicker(panel.hidden);
+byId('lang-close').onclick = () => setPicker(false, true);
+choices.forEach(button => {
+  button.onclick = () => {
+    locale = button.dataset.locale;
+    translate();
+    try { localStorage.setItem('museu-language', locale); } catch {}
+    setPicker(false, true);
+  };
+});
+const control = picker.parentElement;
+control.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    setPicker(false, true);
+    return;
+  }
+  if (!['ArrowUp','ArrowDown','Home','End'].includes(event.key)) return;
+  event.preventDefault();
+  if (panel.hidden) return setPicker(true);
+  const index = choices.indexOf(document.activeElement);
+  const last = choices.length - 1;
+  const next = {Home:0, End:last, ArrowUp:index <= 0 ? last : index - 1,
+    ArrowDown:index === last ? 0 : index + 1};
+  choices[next[event.key]].focus();
+});
+function dismissPicker(event) {
+  if (!panel.hidden && !control.contains(event.target)) setPicker(false);
+}
+document.addEventListener('pointerdown', dismissPicker);
+document.addEventListener('focusin', dismissPicker);
 translate();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) hero.play().catch(playback);
