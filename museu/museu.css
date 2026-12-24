@@ -79,9 +79,9 @@ footer a:hover{text-decoration:underline}
 
 .language-picker{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:9px;min-height:46px;min-width:144px;padding:0 12px;border:1px solid #bcb4a8;border-radius:4px;font-size:14px;color:#241e1b;background:#f8f7f3}
 .language-picker svg{color:#9f142b;flex-shrink:0}
-.language-picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;background-color:white;color:#211e1b;font:16px Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+
 .language-picker:hover,.language-picker:active{border-color:#9f142b;background:#f3ebe7}
-.language-picker:focus-within{outline:2px solid #9f142b;outline-offset:3px}
+.language-picker:focus-visible{outline:2px solid #9f142b;outline-offset:3px}
 .lang-short{display:none}
 @media(max-width:600px){
   .language-picker{min-width:78px;padding:0 7px;gap:5px;font-size:13px}
@@ -94,4 +94,27 @@ footer a:hover{text-decoration:underline}
   .museum-brand{font-size:14px}
   .museum-brand img{width:32px;height:32px}
   .menu-toggle{font-size:14px;padding-inline:3px}
+}
+
+.language-control{position:relative}
+.language-picker[aria-expanded=true]{border-color:#9f142b}
+.language-picker[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#languages{
+  position:absolute;right:0;top:calc(100% + 8px);z-index:2;
+  width:min(246px,calc(100vw - 24px));max-height:calc(100dvh - 100px);overflow:auto;
+  background:#f8f7f3;color:#241e1b;border:1px solid #d8d3c9;border-radius:6px;
+  box-shadow:0 10px 28px #241e1b26;padding:4px 8px 8px;text-align:left
+}
+.lang-heading,#languages button{display:flex;align-items:center;justify-content:space-between}
+.lang-heading{border-bottom:1px solid #ded8cf;margin-bottom:5px;padding-left:12px;font:20px Georgia,serif}
+#lang-close{width:44px;height:44px;justify-content:center!important}
+#languages button{border-radius:4px}
+#languages [data-locale]{width:100%;padding:0 13px;min-height:46px;font-size:16px}
+#languages button:hover{background:#ebe6df}
+#languages button[aria-pressed=true]{background:#f3e5e5;color:#911329;font-weight:bold}
+#languages button[aria-pressed=true]::after{content:"";width:6px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#languages button:focus-visible{outline:2px solid #9f142b;outline-offset:-2px}
+@media(max-width:480px){
+  .language-control{position:static}
+  #languages{right:12px;top:calc(100% + 4px)}
 }
