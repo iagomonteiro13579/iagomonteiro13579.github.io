@@ -10,8 +10,8 @@ function show(index) {
   current = (index + items.length) % items.length;
   const [id, name] = items[current];
   byId('large').src = 'img/' + id + '.webp';
-  byId('large').alt = name;
-  byId('caption').textContent = name;
+  byId('large').alt = t(name);
+  byId('caption').textContent = t(name);
   byId('position').textContent = (current + 1) + ' / ' + items.length;
   if (!modal.open) modal.showModal();
 }
@@ -27,7 +27,7 @@ for (const [id, title, group] of groups) {
   }
   byId('colecoes').append(section);
 }
-byId('start').onclick = () => show(0);
+
 byId('close').onclick = () => modal.close();
 byId('prev').onclick = () => show(current - 1);
 byId('next').onclick = () => show(current + 1);
@@ -51,3 +51,244 @@ function active() {
 }
 window.addEventListener('hashchange', active);
 active();
+
+const words = {
+  "Início": {
+    "en": "Home",
+    "es": "Inicio"
+  },
+  "Sobre": {
+    "en": "About",
+    "es": "Acerca de"
+  },
+  "Coleções Culturais": {
+    "en": "Cultural Collections",
+    "es": "Colecciones culturales"
+  },
+  "Acervo": {
+    "en": "Collection",
+    "es": "Colección"
+  },
+  "Nossos Videos": {
+    "en": "Our Videos",
+    "es": "Nuestros videos"
+  },
+  "Menu": {
+    "en": "Menu",
+    "es": "Menú"
+  },
+  "Ir para o conteúdo": {
+    "en": "Skip to content",
+    "es": "Ir al contenido"
+  },
+  "Bem-vindo ao Museu Histórico de São José": {
+    "en": "Welcome to Museu Histórico de São José",
+    "es": "Bienvenido al Museu Histórico de São José"
+  },
+  "Descubra a história e a cultura de São José em um espaço dedicado à memória, à educação e à valorização das nossas raízes. Explore exposições, participe de eventos e viva experiências únicas que conectam passado, presente e futuro da nossa cidade.": {
+    "en": "Discover the history and culture of São José in a place devoted to memory, education, and appreciation of our roots. Explore exhibitions, take part in events, and enjoy experiences connecting our city's past, present, and future.",
+    "es": "Descubra la historia y la cultura de São José en un espacio dedicado a la memoria, la educación y la valoración de nuestras raíces. Recorra exposiciones, participe en actividades y viva experiencias que conectan el pasado, el presente y el futuro de nuestra ciudad."
+  },
+  "Ver vídeo introdutório": {
+    "en": "Watch introductory video",
+    "es": "Ver video de introducción"
+  },
+  "Pausar vídeo": {
+    "en": "Pause video",
+    "es": "Pausar video"
+  },
+  "Conheça o nosso Museu!": {
+    "en": "Discover our museum!",
+    "es": "¡Conozca nuestro museo!"
+  },
+  "Artefatos Históricos": {
+    "en": "Historical artifacts",
+    "es": "Objetos históricos"
+  },
+  "Anterior": {
+    "en": "Previous",
+    "es": "Anterior"
+  },
+  "Próximo": {
+    "en": "Next",
+    "es": "Siguiente"
+  },
+  "Fechar": {
+    "en": "Close",
+    "es": "Cerrar"
+  },
+  "do museu": {
+    "en": "of the museum",
+    "es": "del museo"
+  },
+  "Nossas Redes": {
+    "en": "Social media",
+    "es": "Redes sociales"
+  },
+  "Voltar": {
+    "en": "Back",
+    "es": "Volver"
+  },
+  "Idioma": {
+    "en": "Language",
+    "es": "Idioma"
+  },
+  "Portfólio de Iago ↗": {
+    "en": "Iago’s portfolio ↗",
+    "es": "Portafolio de Iago ↗"
+  },
+  "Menu ☰": {
+    "en": "Menu ☰",
+    "es": "Menú ☰"
+  },
+  "Explorar o acervo": {
+    "en": "Explore the collection",
+    "es": "Explorar la colección"
+  },
+  "Sala 01 · 10 peças": {
+    "en": "Room 01 · 10 objects",
+    "es": "Sala 01 · 10 piezas"
+  },
+  "Acervo do museu": {
+    "en": "Museum collection",
+    "es": "Colección del museo"
+  },
+  "Tradições": {
+    "en": "Traditions",
+    "es": "Tradiciones"
+  },
+  "Ofícios e lugares": {
+    "en": "Trades and places",
+    "es": "Oficios y lugares"
+  },
+  "Boi de Mamão": {
+    "en": "Boi de Mamão",
+    "es": "Boi de Mamão"
+  },
+  "Pau de Fita": {
+    "en": "Ribbon dance",
+    "es": "Baile de cintas"
+  },
+  "Renda de bilro": {
+    "en": "Bobbin lace",
+    "es": "Encaje de bolillos"
+  },
+  "Culto ao Divino Espírito Santo": {
+    "en": "Devotion to the Holy Spirit",
+    "es": "Devoción al Divino Espíritu Santo"
+  },
+  "Procissão do Senhor dos Passos": {
+    "en": "Senhor dos Passos procession",
+    "es": "Procesión del Senhor dos Passos"
+  },
+  "Oleiro": {
+    "en": "Potter",
+    "es": "Alfarero"
+  },
+  "Pescador": {
+    "en": "Fisherman",
+    "es": "Pescador"
+  },
+  "Cerâmica": {
+    "en": "Ceramics",
+    "es": "Cerámica"
+  },
+  "Bica da Carioca": {
+    "en": "Bica da Carioca fountain",
+    "es": "Fuente Bica da Carioca"
+  },
+  "Igreja Matriz": {
+    "en": "Parish church",
+    "es": "Iglesia matriz"
+  },
+  "Demonstração de portfólio · Iago Monteiro": {
+    "en": "Portfolio demo · Iago Monteiro",
+    "es": "Demostración de portafolio · Iago Monteiro"
+  },
+  "Voltar ao início ↑": {
+    "en": "Back to top ↑",
+    "es": "Volver al inicio ↑"
+  },
+  "Fechar ×": {
+    "en": "Close ×",
+    "es": "Cerrar ×"
+  },
+  "Próxima": {
+    "en": "Next",
+    "es": "Siguiente"
+  },
+  "Da roda do oleiro à dança do pau de fita, conheça a história de São José pelas mãos de quem recriou o cotidiano da cidade em miniatura.": {
+    "en": "From the potter’s wheel to the ribbon dance, discover the history of São José through the work of artists who recreated daily life in miniature.",
+    "es": "De la rueda del alfarero al baile de cintas, descubra la historia de São José a través de quienes recrearon en miniatura la vida cotidiana de la ciudad."
+  }
+};
+const select = document.querySelector('.language-picker select');
+const hero = document.querySelector('.hero-video');
+const play = document.querySelector('.hero-play');
+const film = byId('film');
+const intro = film.querySelector('video');
+const t = text => words[text]?.[select.value] || text;
+const labels = [...document.querySelectorAll('[aria-label]')].map(el => [el, el.getAttribute('aria-label')]);
+const nodes = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (walker.nextNode()) {
+  const node = walker.currentNode;
+  if (words[node.data.trim()]) nodes.push([node, node.data]);
+}
+function playback() {
+  play.textContent = hero.paused ? '▷' : 'Ⅱ';
+  play.setAttribute('aria-label', t(hero.paused ? 'Reproduzir vídeo' : 'Pausar vídeo'));
+}
+hero.onpause = hero.onplay = playback;
+play.onclick = () => hero.paused ? hero.play().catch(playback) : hero.pause();
+let resume;
+document.querySelectorAll('.intro').forEach(button => button.onclick = () => {
+  resume = !hero.paused;
+  hero.pause();
+  film.showModal();
+  intro.play().catch(() => {});
+});
+byId('dismiss').onclick = () => film.close();
+film.onclose = () => {
+  intro.pause();
+  if (resume) hero.play().catch(playback);
+};
+let slide = 0;
+const dots = items.map((item,i) => {
+  const dot = document.createElement('button');
+  dot.onclick = () => changeSlide(i);
+  byId('dots').append(dot);
+  return dot;
+});
+function changeSlide(index) {
+  slide = (index + items.length) % items.length;
+  const [id, label] = items[slide];
+  byId('slide').src = 'img/' + id + '.webp';
+  byId('legend').textContent = t(label) + ' ↗';
+  dots.forEach((dot,i) => {
+    dot.setAttribute('aria-pressed',String(slide === i));
+    dot.setAttribute('aria-label',t(items[i][1]));
+  });
+}
+byId('back').onclick = () => changeSlide(slide-1);
+byId('forward').onclick = () => changeSlide(slide+1);
+byId('start').onclick = () => show(slide);
+function translate(){
+  const lang = select.value;
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+  document.title = 'Museu Histórico de São José | ' + t('Demonstração de portfólio · Iago Monteiro');
+  for(const [node, original] of nodes) node.data = original.replace(original.trim(), t(original.trim()));
+  for(const [el, label] of labels) el.setAttribute('aria-label', t(label));
+  playback();
+  changeSlide(slide);
+}
+try {
+  const lang = localStorage.getItem('museu-language');
+  if (['en','es'].includes(lang)) select.value = lang;
+} catch {}
+select.onchange = () => {
+  translate();
+  try {localStorage.setItem('museu-language',select.value)} catch {}
+};
+translate();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) hero.play().catch(playback);
