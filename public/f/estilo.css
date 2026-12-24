@@ -140,3 +140,28 @@ main.lista{height:calc(100svh - var(--bar));min-height:480px}
 main:not(.lista)>*:is(:hover,:focus-visible){flex-grow:1.54}
 main>*:is(:hover,:focus-visible)::before{transform:scale(1.045)}
 }
+
+/* Enquadramentos da lista em telas de computador. */
+@media(min-width:900px) and (min-height:540px){
+  .lista>a[href="brasa/"]{--largura:190cqh;--altura:67%;--borda:17%}
+  .lista>a[href="grao/"]{--largura:96cqh;--altura:79%;--borda:6%}
+  .lista>a[href="plano/"]{--largura:165cqh;--altura:79%;--borda:10%}
+  .lista>a[href="motos/"]{--largura:234cqh;--altura:60%;--borda:5%}
+  .lista>a:is([href="brasa/"],[href="grao/"],[href="plano/"],[href="motos/"]){
+    container-type:size;
+    & div::before{
+      content:"";position:absolute;inset:-28px;z-index:-3;
+      background:var(--foto) center var(--altura)/cover;
+      filter:blur(22px) brightness(.55)
+    }
+    &::before{
+      width:var(--largura);margin-inline:auto;
+      background-position:center var(--altura);
+      mask-image:linear-gradient(90deg,transparent,#000 var(--borda) calc(100% - var(--borda)),transparent)
+    }
+    &::after{background:linear-gradient(90deg,#000d,#0008 24%,transparent 44% 68%,#0008)}
+    @media(hover:hover) and (pointer:fine){
+      &:is(:hover,:focus-visible){flex-grow:1.85}
+    }
+  }
+}
