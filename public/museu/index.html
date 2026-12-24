@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Museu Histórico de São José | Demonstração de portfólio</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="museu.css">
+  <script defer src="acervo.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="museum-header">
+  <div class="museum-masthead">
+    <a class="museum-brand" href="#inicio"><img src="img/logo.png" alt=""><span>Museu Histórico<br>de São José</span></a>
+    <div class="museum-header-actions">
+      <a class="visit-link" href="../">Portfólio de Iago ↗</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+    </div>
+  </div>
+  <nav class="museum-navigation" id="nav" aria-label="Principal">
+    <a href="#inicio" aria-current="location">Início</a><a href="#acervo">Acervo</a>
+    <a href="#tradicoes">Tradições</a><a href="#oficios">Ofícios e lugares</a>
+  </nav>
+</header>
+<main id="conteudo">
+  <section id="inicio" class="museum-hero">
+    <img class="hero-video" src="img/museu.jpg" alt="Fachada do Museu Histórico de São José" fetchpriority="high">
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <h1>Bem-vindo ao Museu Histórico de São José</h1>
+      <p>Da roda do oleiro à dança do pau de fita, conheça a história de São José pelas mãos de quem recriou o cotidiano da cidade em miniatura.</p>
+      <div class="hero-actions"><a href="#acervo">Explorar o acervo <span aria-hidden="true">↓</span></a>
+      <button id="start" type="button">Ver galeria <span aria-hidden="true">↗</span></button></div>
+    </div>
+  </section>
+  <section id="acervo">
+    <p class="label">Sala 01 · 10 peças</p>
+    <h2>Acervo do museu</h2>
+    <div id="colecoes"></div>
+  </section>
+</main>
+<footer><span>Demonstração de portfólio · Iago Monteiro</span><a href="#inicio">Voltar ao início ↑</a></footer>
+<dialog aria-labelledby="caption">
+  <div class="controls"><span id="position"></span><button aria-label="Fechar" id="close">Fechar ×</button></div>
+  <img id="large" alt="">
+  <div class="controls"><button aria-label="Anterior" id="prev">←</button><h2 id="caption" aria-live="polite"></h2><button aria-label="Próxima" id="next">→</button></div>
+</dialog>
+</body>
+</html>

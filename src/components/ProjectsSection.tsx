@@ -34,42 +34,25 @@ const projects = [
 
   {
     id: "02",
-    name: "Game 2D em Java",
-    stack: ["Java", "Programação Orientada a Objetos", "Game Development"],
+    name: "Celular Periférico",
+    stack: ["Go", "Java", "Android", "Windows", "Wi-Fi"],
     problem:
-      "Desenvolvimento de um jogo 2D aplicando conceitos de lógica de programação, orientação a objetos, gerenciamento de entidades, controles de jogador e mecânicas de combate.",
-    highlights: [
-      "Estrutura orientada a objetos",
-      "Sistema de jogador e inimigos",
-      "Boss e sistema de ataques",
-      "Gerenciamento de sprites",
-      "Controle de eventos e movimentação",
-      "Organização do projeto em múltiplas classes",
-    ],
-    link: "https://github.com/iagomonteiro13579/ZezinhoGame",
-    difficulty: "★★★★☆",
-    category: "Java / Game Development",
-    status: "Projeto acadêmico / experimental",
+      "O celular vira teclado e touchpad para um PC com Windows. Pelo aplicativo Android ou pelo navegador, é possível digitar, mover o cursor e controlar o zoom pela rede Wi-Fi local.",
+    link: "#contato",
+    action: "Falar sobre o projeto",
+    difficulty: "★★★★★",
   },
 
   {
     id: "03",
-    name: "Green Smoke — Website de Tabacaria",
-    stack: ["HTML5", "CSS3", "JavaScript"],
+    name: "Museu Histórico de São José",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "MySQL"],
     problem:
-      "Criação de uma interface web para uma tabacaria, trabalhando navegação entre páginas, estrutura visual, formulários e interação com elementos da aplicação.",
-    highlights: [
-      "Página inicial e catálogo",
-      "Página de produtos",
-      "Tela de login",
-      "Tela de cadastro",
-      "Área de usuário",
-      "Organização de estilos, scripts e imagens",
-    ],
-    link: "https://github.com/iagomonteiro13579/green-smoke",
-    difficulty: "★★★☆☆",
-    category: "Front-end",
-    status: "Projeto base",
+      "A demonstração apresenta o museu e uma seleção do acervo. No projeto completo, a equipe usa um painel para cadastrar peças e associar fotos. A API acessa o MySQL por meio do Prisma. Esta prévia funciona sem o servidor.",
+    link: "/museu/",
+    action: "Visitar o museu",
+    repository: "https://github.com/iagomonteiro13579/Museu-S-o-Jose",
+    difficulty: "★★★★☆",
   },
 
   {
@@ -171,12 +154,18 @@ const ProjectsSection = () => (
 
             <a
               href={p.link}
-              target="_blank"
+              target={p.link.startsWith("#") ? undefined : "_blank"}
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 font-pixel text-[11px] sm:text-xs text-matrix-green border-b border-matrix-green/40 hover:border-matrix-green pb-1 glitch-hover"
             >
-              EXEC ./github <ExternalLink className="w-3 h-3" aria-hidden />
+              {p.action ?? "EXEC ./github"} {!p.link.startsWith("#") && <ExternalLink className="w-3 h-3" aria-hidden />}
             </a>
+            {p.repository && (
+              <a href={p.repository} target="_blank" rel="noopener noreferrer"
+                className="ml-4 inline-flex items-center gap-2 font-pixel text-[11px] text-matrix-green underline underline-offset-4">
+                GitHub <ExternalLink className="w-3 h-3" aria-hidden />
+              </a>
+            )}
           </article>
         ))}
       </div>

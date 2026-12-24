@@ -1,0 +1,38 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:150px}body,h1,h2,p,figure{margin:0}
+body{background:#f8f7f3;color:#211e1b;font:16px/1.6 Helvetica,Arial,sans-serif}
+h1,h2{font:400 1em/1.15 Georgia,serif;text-wrap:balance}
+button,a{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{font:inherit;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #bd3149;outline-offset:4px}
+img{display:block;max-width:100%}
+.skip-link{position:fixed;left:1rem;top:-100px;z-index:100000;background:white;color:black;padding:12px 24px}.skip-link:focus{top:1rem}
+.museum-header{background:#f8f7f3;position:sticky;top:0;z-index:40;border-bottom:1px solid #d8d3c9;color:#241e1b;}
+.museum-masthead{max-width:1480px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;gap:20px;}
+.museum-brand{display:flex;align-items:center;gap:14px;font-family:Georgia,serif;font-size:23px;line-height:1.08;letter-spacing:-.5px;}.museum-brand img{width:57px;height:57px;object-fit:contain;background:#211e1b;border-radius:50%;padding:5px;}
+.museum-header-actions{display:flex;align-items:center;gap:24px}.visit-link{display:flex;align-items:center;gap:10px;border-bottom:1px solid #9f142b;padding:8px 0;color:#9f142b;font-size:14px}.language-picker select{border:1px solid #d8d3c9;background:transparent;font-size:12px;padding:8px;min-height:40px}.menu-toggle{display:none;padding:10px}.museum-navigation{display:flex;justify-content:center;gap:clamp(18px,3vw,48px);padding:14px 4vw 16px;border-top:1px solid #e4dfd7;font-size:13px;letter-spacing:.015em}.museum-navigation a{position:relative;white-space:nowrap}.museum-navigation a[aria-current],.museum-navigation a:hover{color:#9f142b}.museum-navigation a[aria-current]:after{content:'';position:absolute;bottom:-17px;height:3px;background:#9f142b;left:0;right:0}
+.museum-hero{position:relative;min-height:min(720px,80vh);display:flex;align-items:flex-end;color:white;background:#211e1b;isolation:isolate}.hero-video,.hero-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(18,15,12,.86),rgba(18,15,12,.22)),linear-gradient(0deg,rgba(18,15,12,.4),transparent)}.hero-copy{padding:clamp(36px,6vw,90px);max-width:950px}.hero-copy h1{font-size:clamp(40px,5.2vw,76px);font-weight:400;letter-spacing:-1.5px;margin:0 0 24px}.hero-copy p{font-size:clamp(15px,1.25vw,18px);max-width:640px;color:#f0ebe4;line-height:1.8}.hero-actions{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:32px}.hero-actions a{display:inline-flex;gap:28px;align-items:center;background:#9f142b;padding:15px 24px}.hero-actions button{display:flex;align-items:center;gap:10px;border-bottom:1px solid #ddd;padding:12px 0}.hero-play{position:absolute;right:24px;bottom:24px;border:1px solid #ffffff77;padding:10px;border-radius:50%}
+.museum-home>div.relative{background:#f8f7f3;color:#211e1b;padding:70px 5vw}.museum-home>div.relative h2{color:#211e1b;font-size:clamp(30px,4vw,48px);font-weight:400;text-shadow:none;filter:none}.museum-home>div.relative img{border-radius:0;object-fit:contain;background:#eae5dc}.museum-home>div.relative .bg-white{background:#9f142b}.museum-home>div.relative .border-white{border-color:#6f675f}
+@media(max-width:1000px){.museum-navigation{display:none}.museum-navigation.is-open{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:12px 5vw;max-height:70dvh;overflow:auto}.museum-navigation a{padding:14px 0}.museum-navigation a[aria-current]:after{bottom:4px;width:30px}.menu-toggle{display:block}.museum-masthead{padding:12px 5vw}.museum-brand{font-size:20px}.museum-brand img{width:45px;height:45px}.hero-copy{padding:48px 6vw 70px}.museum-hero{min-height:640px}.hero-shade{background:linear-gradient(0deg,#171310e8,#17131044)}.museum-header-actions{gap:12px}.admin-table{font-size:13px}}
+@media(max-width:600px){.visit-link{display:none}.museum-brand{font-size:17px}.museum-brand img{width:38px;height:38px}.museum-header-actions{gap:6px}.museum-hero{min-height:620px;min-height:calc(100svh - 75px);max-height:900px}.hero-copy h1{font-size:42px;letter-spacing:-.9px}.hero-copy p{font-size:15px}.hero-actions{gap:18px}.hero-actions a{padding:12px 18px}.museum-home>section.bg-cover>div{padding:30px 20px}footer{padding:32px 20px}footer .hidden{display:block}.admin-panel{padding:16px}.admin-shell{padding:0 16px}.admin-table{display:block;overflow-x:auto}.admin-panel textarea{min-height:180px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}}
+#acervo{max-width:1480px;padding:70px 5vw;margin:auto}
+.label{color:#9f142b;text-transform:uppercase;letter-spacing:.15em;font-size:13px}
+#acervo h2{font-size:clamp(38px,5vw,64px);margin:12px 0 40px}
+h3{font:normal 29px Georgia,serif;border-top:1px solid #d8d3c9;padding-top:24px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-bottom:52px}
+.grid button{text-align:left;align-self:start}
+.grid img{width:100%;aspect-ratio:5/4;object-fit:cover;background:#eae5dc}
+.grid span{display:block;margin-top:12px}
+.grid span:after{content:"↗";color:#9f142b;margin-left:8px}
+.grid button:hover{color:#9f142b;text-decoration:underline}
+footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px}
+footer{background:#211e1b;color:white;padding:30px 5vw;flex-wrap:wrap}
+dialog{width:min(96%,1000px);background:#f8f7f3;border:0;padding:12px 22px;color:inherit}
+dialog::backdrop{background:#171310e0}
+body:has(dialog[open]){overflow:hidden}
+#large{width:100%;height:65svh;object-fit:contain;background:#eae5dc}
+.controls button{min-width:44px;min-height:48px;font-size:24px}
+#close{font-size:16px}
+.controls h2{font-size:clamp(18px,3vw,28px);text-align:center}
+@media(max-width:1000px){html{scroll-padding-top:85px}.grid{grid-template-columns:1fr 1fr;gap:24px 14px}}
+@media(max-width:600px){.hero-copy{padding-bottom:55px}.hero-shade{background:linear-gradient(0deg,#171310fa,#17131044)}.grid span{font-size:14px}.museum-header-actions{flex-shrink:0}.hero-actions{gap:14px}.hero-actions a{gap:8px}.menu-toggle{padding:6px}dialog{padding:10px}}
