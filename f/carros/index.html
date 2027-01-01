@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR" data-site="carros">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' ws://127.0.0.1:5186; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vértice Motors">
+<meta property="og:title" content="Vértice Motors — Automóveis Lamborghini">
+<meta property="og:description" content="Conheça Vértice Motors no portfólio Forma.">
+<meta property="og:url" content="https://iagomonteiro13579.github.io/f/carros/">
+<meta property="og:image" content="https://iagomonteiro13579.github.io/f/carros/compartilhar.png">
+<meta property="og:image:alt" content="Vértice Motors — Automóveis Lamborghini">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://iagomonteiro13579.github.io/f/carros/compartilhar.png">
+<script defer src="../interacao.js"></script>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Vértice Motors</title>
+<link rel="stylesheet" href="loja.css?v=gt34">
+<link rel="stylesheet" href="motor.css?v=gt34">
+<link rel="stylesheet" href="pista.css?v=gt34">
+<link rel="stylesheet" href="proposta.css?v=wa1"><script type="module" src="loja.js?v=wa1"></script>
+<link rel="stylesheet" href="../adaptacao.css">
+<script defer src="../traducoes.js"></script>
+<script defer src="../idiomas.js"></script>
+</head>
+<body>
+<main>
+<section class="hero" id="inicio" aria-label="Destaques Lamborghini">
+  <div id="palco"></div>
+  <header>
+    <a href="../" class="marca" aria-label="Vértice Motors • Voltar ao portfólio"><svg viewBox="0 0 48 34"><path fill="currentColor" stroke="none" d="M0 2h10l9 17L34 2h12L17 33zm15 0h12l-8 9z"/></svg><span>VÉRTICE<small>MOTORS</small></span></a>
+    <nav><a href="#modelos">Modelos</a><a href="#galeria">Galeria</a><a href="#motor">Ficha técnica</a><a href="#compra">Como comprar</a></nav>
+    <button id="conta" aria-label="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span>Minha conta</span></button>
+    <button id="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></svg></button>
+  </header>
+  <div class="intro">
+    <div id="identidade" aria-live="polite"></div>
+    <a href="#galeria" class="cta">Ver 5 ângulos <span>↓</span></a>
+  </div>
+  <div class="base">
+    <div class="controle"><button class="voltar" aria-label="Modelo anterior">←</button><span id="posicao"></span><button class="avancar" aria-label="Próximo modelo">→</button></div>
+    <dl id="dados"></dl>
+  </div>
+</section>
+<section id="galeria">
+  <div class="album"><div class="foto"><img id="vista" alt=""><svg class="fluxo" viewBox="0 0 300 170" aria-hidden="true"><path d="M0 91 C70 90 100 44 164 44 S244 62 300 59 M0 82 C75 78 105 37 164 37 S240 51 300 48 M0 115 Q32 128 84 129 T205 129 Q258 129 300 114"/></svg><div class="controle"><button id="angulo">Ver dianteira</button><button id="ampliar" aria-label="Ampliar foto">⤢</button></div></div><div id="vistas" aria-label="Ângulos do carro"></div></div>
+  <div class="texto"><small class="atual"></small><h2 id="titulo"></h2><p id="descricao"></p><section id="motor"><h3>Ficha técnica</h3><div id="tecnica"></div></section><a id="ficha" target="_blank" rel="noopener noreferrer">Ficha da fabricante ↗</a> <a id="ver-pista" href="#pista">Ver outros ângulos ↓</a></div>
+</section>
+<section id="pista" aria-label="Ângulos de estúdio">
+  <div class="paisagem"></div>
+  <div class="legenda">
+    <small>Estúdio Vértice</small>
+    <h2 aria-live="polite"></h2>
+    <div class="sequencia">
+      <div class="miniaturas"></div>
+      <div class="controle">
+        <button aria-label="Cena anterior">←</button>
+        <span></span>
+        <button aria-label="Próxima cena">→</button>
+      </div>
+    </div>
+  </div>
+  <span class="credito">Cenas ilustrativas · IA</span>
+</section>
+<section id="compra">
+  <div><small>Como comprar</small><h2 class="atual"></h2><button class="cta proposta">Simular proposta <span>↗</span></button></div>
+  <div id="etapas">
+    <details open><summary>01　Escolha do veículo</summary><p>Selecione uma versão na coleção e confira a ficha. As imagens são ilustrativas. Preço e disponibilidade dependem da unidade.</p></details>
+    <details><summary>02　Proposta e avaliação de troca</summary><p>Escolha entre pagamento à vista ou financiamento e indique se pretende oferecer um veículo na troca. Na revisão, você pode salvar a simulação neste navegador.</p></details>
+    <details><summary>03　Reserva e entrega</summary><p>Em uma compra real, a loja confirmaria a unidade e as condições por escrito antes da reserva, assinatura e agendamento da entrega.</p></details>
+  </div>
+</section>
+<section id="modelos">
+  <small>Lamborghini</small><h2>Coleção</h2>
+  <div id="filtros"><button aria-pressed="true">Todos</button><button aria-pressed="false">Coupé</button><button aria-pressed="false">SUV</button><button aria-pressed="false">Híbridos</button></div>
+  <div id="grade"></div>
+</section>
+</main>
+<footer><a href="../">← Portfólio</a><span>Projeto independente · Imagens geradas por IA</span><button id="privacidade">Privacidade</button></footer>
+<dialog id="painel" aria-labelledby="assunto"><button class="fechar" aria-label="Fechar">×</button><div id="conteudo"></div></dialog>
+<dialog id="zoom" aria-label="Galeria"><button class="fechar" aria-label="Fechar">×</button><img alt=""><button id="trocar">Outro ângulo →</button></dialog>
+</body></html>

@@ -1,0 +1,8 @@
+body.gold{--ouro:linear-gradient(112deg,#a86c24 0%,#e3b561 20%,#fff1bf 36%,#c9923e 60%,#f8dc91 86%,#ad772a);--metal:linear-gradient(167deg,#fff1c1 8%,#efcd82 36%,#b47a2a 56%,#f5d18a 80%);background:#08111e}
+.gold header b,.gold h1,.gold #bag,.gold small{background:var(--metal);background-clip:text;color:transparent}
+.gold .buy{background:var(--ouro);color:#13161d;border:0;font-weight:700;box-shadow:inset 0 1px #fff3c988,inset 0 -1px #754915}
+.gold .buy span{color:inherit}.gold .buy:hover{filter:brightness(1.1)}
+.gold nav button[aria-pressed=true]{border-color:#d6a858;color:#f4d493}
+#variant{border:1px solid #bb9459;border-radius:24px;padding:6px 12px;font-size:12px;color:#f5dfbc;margin-left:15px}
+@media(max-width:570px){#variant{display:block;margin:6px 0 0}header b{font-size:18px}}
+.social{margin-top:70px;padding-top:46px;border-top:1px solid #ffffff32;display:flex;align-items:center;justify-content:space-evenly;gap:30px;flex-wrap:wrap}.social h2{font-size:clamp(36px,4vw,68px);margin:12px 0}.wall{width:min(100%,620px);position:relative}.wall img{width:72%;display:block;margin-left:auto}.phone{position:absolute;width:40%;left:3%;bottom:6%;background:#101114;border:4px solid #b6a692;border-radius:12%/8%;transform:rotate(-9deg);padding:3% 1.2% 5%;box-shadow:6px 12px 28px #000b;text-align:center;font-size:clamp(10px,1.2vw,16px)}.phone:before{content:"";display:block;background:black;width:35%;height:8px;margin:0 auto 12%;border-radius:8px}.phone div{margin-top:10%;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.phone i{background:url(instagram.png) center/cover;aspect-ratio:1}.phone i:last-child{background-image:url(shampoo.png)}

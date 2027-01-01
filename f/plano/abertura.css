@@ -1,0 +1,89 @@
+.capa-inicial .topo{display:none}
+.capa-inicial .inicio{min-height:100svh}
+#projetos:focus{outline:none}
+#inicio{display:grid;grid-template-rows:clamp(74px,10svh,98px) 1fr;height:100vh;height:100svh;min-height:570px;padding:0 1.35vw 0 2.7vw;background:#f5f3ef;color:#23241f;position:relative;isolation:isolate}
+#inicio :is(button,a){touch-action:manipulation}
+.cabecalho,.cabecalho nav,.retorno,.edicao,.edicao a,.botoes,.botoes button,.explorar{display:flex;align-items:center}
+.cabecalho,.edicao{justify-content:space-between}
+.cabecalho nav,.retorno,.edicao,.explorar,.titulo small{font-family:"Manrope Variable",Arial,sans-serif;text-transform:uppercase;font-weight:680;letter-spacing:.19em;font-size:clamp(10px,.84vw,16px)}
+.cabecalho{padding-right:1.35vw}
+.simbolo img{display:block;width:clamp(30px,2.55vw,52px);height:auto}
+.cabecalho nav{gap:clamp(24px,3.7vw,84px);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.cabecalho nav a{display:block;padding:12px 0;position:relative}
+.cabecalho nav a:after{content:"";position:absolute;background:currentColor;bottom:6px;height:1px;inset-inline:0;transform:scaleX(0);transform-origin:left;transition:.32s}
+.cabecalho nav a:hover:after,.cabecalho nav a:focus-visible:after{transform:scaleX(1)}
+.retorno,.edicao a{gap:12px;border:1px solid currentColor;padding:0 18px;min-height:42px;transition:.25s}
+.retorno .ico,.edicao .ico,.explorar .ico{width:15px}
+.retorno:hover,.edicao a:hover{color:white;background:#21241e}
+.hamburguer{display:none}
+.apresentacao{display:grid;grid-template-columns:minmax(0,54.5fr) minmax(0,45.5fr);min-height:0}
+#inicio .destaques{grid-area:1/2;position:relative;display:block;overflow:hidden;touch-action:pan-y;background:#aca69b}
+.destaques span,.destaques img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.destaques span{opacity:0;transition:opacity .8s}
+.destaques span.em-cena{opacity:1}
+.destaques img{transform:scale(1.045);transition:transform 8s}
+.destaques .em-cena img{transform:scale(1)}
+.editorial{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:10px 5.4vw clamp(24px,4vh,70px) 0;min-height:0}
+.edicao a{font-size:.94em;min-height:34px;padding-inline:14px}
+.editorial h1{width:100%;line-height:1;display:flex;flex-direction:column;gap:clamp(16px,3.3vh,48px)}
+.assinatura{display:block;width:100%;height:auto}
+.editorial h1 span{font-size:2.76vw;font-weight:250;letter-spacing:1.01em;text-transform:uppercase;white-space:nowrap}
+.chamada{display:grid;grid-template-columns:1fr auto;align-items:end;gap:clamp(18px,3.5vh,43px) 12px}
+.titulo{display:block;grid-column:1/-1;width:fit-content}
+.titulo small{display:block;margin-bottom:11px}
+.titulo em{font:italic 400 clamp(36px,4.25vw,86px)/1.055 "Times New Roman",Georgia,serif;letter-spacing:-.047em;word-spacing:.045em}
+.titulo .ico{display:inline-block;vertical-align:top;margin:.63em 0 0 .85em;transition:.2s}
+.titulo:hover .ico{transform:translate(3px,-3px)}
+.botoes{gap:8px}
+.botoes button{justify-content:center;width:clamp(42px,3.8vw,68px);aspect-ratio:1;border:1px solid #23241f36;transition:.25s}
+.botoes button:hover{border-color:currentColor;background:#23241f0c}
+.botoes .ico{width:18px;stroke-width:1.45}
+.botoes .prox .ico{transform:rotate(180deg)}
+.botoes .pausa .ico{width:16px;stroke-width:2}
+.explorar{padding:0 clamp(18px,2vw,46px);height:clamp(46px,4.15vw,80px);gap:17px;background:#20211d;color:white;letter-spacing:.15em;justify-content:center;transition:.24s}
+.explorar:hover{background:#43483c}
+.explorar .ico{transition:.3s}
+.explorar:hover .ico{transform:translate(2px,-2px)}
+@media(min-width:761px) and (max-width:1000px){
+  .cabecalho nav{gap:2.7vw;left:45%;letter-spacing:.1em}
+  .retorno{letter-spacing:.1em;gap:6px;padding:0 12px}
+  .editorial{padding-right:3.5vw}
+  .editorial h1 span{letter-spacing:1.07em}
+  .explorar{padding-inline:12px;gap:10px;letter-spacing:.1em}
+}
+@media(min-width:761px) and (min-aspect-ratio:2/1){
+  .editorial h1{max-width:min(100%,115vh)}
+  .editorial h1 span{font-size:min(2.76vw,6.7vh)}
+  .titulo em{font-size:7vh}
+}
+@media(max-width:760px){
+  #inicio{min-height:560px;padding:0;display:block;background:#23241f;color:white}
+  .cabecalho{position:absolute;inset:0 0 auto 0;z-index:2;padding:12px 4vw;color:white;pointer-events:none}
+  .cabecalho :is(button,a){pointer-events:auto}
+  .simbolo img{filter:brightness(0) invert(1);width:30px}
+  .hamburguer{display:grid;place-items:center;width:44px;height:44px}
+  .cabecalho .retorno,.cabecalho nav{display:none}
+  .menu-aberto .cabecalho{color:var(--tinta);background:#f5f3ef;display:grid;grid-template-columns:1fr auto;pointer-events:auto;padding-bottom:28px;box-shadow:0 12px 40px #0004}
+  .menu-aberto .simbolo img{filter:none}
+  .menu-aberto .retorno,.menu-aberto nav{display:flex;position:static;transform:none;grid-column:1/-1;align-items:flex-start;flex-direction:column;gap:3px;font-size:12px;padding-block:12px}
+  .menu-aberto nav a{font-size:13px;width:100%}
+  .menu-aberto .retorno{justify-self:start;flex-direction:row;align-items:center;gap:14px;font-size:10px}
+  #inicio .destaques,.apresentacao{position:absolute;inset:0;display:block}
+  .destaques:after{content:'';position:absolute;inset:0;background:linear-gradient(#0c100e84,transparent 30%,transparent 46%,#11140e5c 64%,#090d08c4)}
+  .editorial{position:absolute;inset:0;pointer-events:none;padding:78px 4.5vw max(4.5vw,env(safe-area-inset-bottom));gap:16px}
+  .editorial :is(button,a){pointer-events:auto}
+  .edicao{width:100%;font-size:10px;letter-spacing:.145em;text-shadow:0 1px 3px #15181450}
+  .edicao a{gap:8px;padding:0 11px;background:#171b165c}
+  .editorial h1{order:3;display:block}
+  .editorial h1 span{display:none}
+  .assinatura{max-height:15svh}
+  .chamada{margin-top:auto;grid-template-columns:1fr auto;gap:16px 8px;align-items:center}
+  .titulo{grid-column:1}
+  .titulo em{font-size:clamp(23px,7.1vw,42px);letter-spacing:-.044em}
+  .titulo .ico{width:13px;margin:.12em 0 0 .44em}
+  .botoes{gap:3px}
+  .botoes button{border-color:#ffffff5c;width:clamp(36px,10.7vw,52px);background:#15181530}
+  .explorar{grid-column:1/-1;background:#fff;color:#252720;height:52px;font-size:11px}
+  .explorar:hover{background:#ecece5}
+}
+@media(max-width:365px){.titulo .ico{display:none}.edicao{letter-spacing:.08em}.titulo em{font-size:6.4vw}}
