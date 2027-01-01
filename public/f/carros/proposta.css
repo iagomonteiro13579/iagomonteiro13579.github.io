@@ -1,0 +1,98 @@
+/* A foto e as escolhas acompanham o mesmo modelo durante toda a simulação. */
+#compra .proposta{padding:6px 6px 6px 24px;gap:32px;font-size:15px;transition:transform .25s,background .25s}
+.proposta span,.fechar,.seguir,.confirmado{display:flex;align-items:center;justify-content:center}
+.proposta span{border-radius:50%;background:#101114;color:white;width:45px;height:45px}
+.proposta svg,.seguir svg,.fechar svg{width:21px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.proposta svg{transform:rotate(-40deg)}
+#compra .proposta:hover{background:#f0f0ed;transform:translateY(-2px)}
+.proposta:hover svg{transform:rotate(0deg)}
+#compra .proposta:active,.seguir:active,.fechar:active{transform:scale(.965)}
+dialog .fechar{z-index:3;width:44px;height:44px;top:17px;right:17px;background:#101114ba;border:1px solid #fff5;color:white;transition:transform .25s,background .25s,color .25s}
+dialog .fechar:hover{background:white;color:#101114}
+dialog .fechar:hover svg{transform:rotate(90deg)}
+dialog[open]{animation:abrirPainel .38s cubic-bezier(.2,.75,.3,1)}
+@keyframes abrirPainel{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+#painel.oferta{padding:0;width:min(95vw,980px);max-width:96vw;max-height:94svh;border:0;border-radius:14px;background:#f6f6f3;color:#141518;color-scheme:light;overscroll-behavior:contain}
+.oferta #conteudo{display:grid;grid-template-columns:45fr 55fr;min-height:546px}
+.oferta .fechar{color:#101114;background:transparent;border-color:#14151842}
+.oferta .fechar:hover{color:white;background:#101114}
+.retrato{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;padding:34px;color:white}
+.retrato img,.retrato:after{position:absolute;inset:0;height:100%;width:100%;z-index:-1}
+.retrato img{object-fit:cover;object-position:67% center;transition:transform .6s}
+.retrato:hover img{transform:scale(1.025)}
+.retrato:after{content:"";background:linear-gradient(transparent 48%,#020306ee)}
+.retrato strong{display:block;font-size:clamp(32px,3vw,42px);line-height:1.04;letter-spacing:-.05em;margin:10px 0 16px;font-weight:550}
+.retrato span{font-size:14px}
+.passos{padding:36px clamp(30px,3.4vw,56px) 26px}
+#progresso{display:block;color:#505256;letter-spacing:.13em}
+.trilho{height:2px;margin:28px 0 30px;background:#d8d9d7}
+.trilho:before{display:block;content:"";height:100%;width:50%;background:#151619;transition:width .4s}
+.trilho.completo:before{width:100%}
+#passo h2{margin:0;font-size:clamp(30px,3vw,41px);outline:none;line-height:1.1}
+#passo p{font-size:14px;color:#595a5c;line-height:1.45;margin:24px 0}
+#passo fieldset{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin:30px 0 18px;padding:0;border:0;min-width:0}
+#passo legend{font-size:14px;font-weight:700;padding:0;margin-bottom:12px}
+#passo label{margin:0;display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+#passo fieldset label{min-height:55px;border:1px solid #babcbd;padding:0 14px;border-radius:8px;transition:background .25s,border-color .25s}
+#passo fieldset label:hover{border-color:#18191a}
+#passo fieldset label:has(:checked){background:white;box-shadow:inset 0 0 0 .5px #161719;border-color:#161719;font-weight:700}
+#passo input{margin:0;accent-color:#161719;flex-shrink:0;width:18px;height:18px}
+#passo .chave{justify-content:space-between;padding:16px 0 22px;border-bottom:1px solid #d4d4d1;font-weight:600}
+#passo .chave input{appearance:none;width:46px;height:26px;background:#bfc0bf;border-radius:18px;transition:background .25s;cursor:pointer}
+.chave input:before{content:"";display:block;margin:3px;width:20px;height:20px;border-radius:50%;background:white;transition:transform .28s}
+#passo .chave input:checked{background:#171819}
+.chave input:checked:before{transform:translateX(20px)}
+.seguir{gap:14px;width:100%;min-height:54px;border-radius:30px;background:#141518;color:white;font-weight:650;transition:transform .2s,background .2s}
+.seguir:hover{color:white;background:#313236}
+.seguir:hover svg{transform:translateX(4px)}
+.recibo{margin-top:16px}
+.recibo div{display:flex;justify-content:space-between;border-bottom:1px solid #d4d4d1;padding:15px 0;font-size:14px;gap:10px}
+.recibo b{text-align:right}
+#editar{display:block;margin:6px auto 0;font-size:14px;height:44px;text-decoration:underline;text-underline-offset:4px}
+#editar:hover{color:#484b52}
+.confirmado{background:#151619;color:white;margin-top:40px;width:60px;height:60px;border-radius:50%}
+.confirmado svg{width:32px;stroke-dasharray:32;animation:confirmar .6s ease-out}
+@keyframes confirmar{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}
+@media(max-width:900px){
+ .oferta #conteudo{grid-template-columns:39fr 61fr}
+ .passos{padding-inline:26px}
+ .retrato{padding:20px}
+}
+@media(max-width:740px){
+ .oferta #conteudo{display:block;min-height:0}
+ .retrato{min-height:clamp(134px,23svh,194px);padding:18px 22px}
+ .retrato img{object-position:70% 55%}
+ .retrato small,.retrato span{display:none}
+ .retrato strong{font-size:26px;margin:0;text-shadow:0 1px 8px #0008}
+ .oferta .fechar{color:white;background:#08090bcc;border:1px solid #fffa;top:10px;right:10px}
+ .passos{padding:22px}
+ .trilho{margin:12px 0 20px}
+ #passo fieldset{margin:22px 0 6px;gap:6px}
+ #passo fieldset label{padding:0 8px;gap:6px;min-height:50px;font-size:13px}
+ #passo p{margin:18px 0}
+}
+@media(max-width:370px){
+ #passo fieldset{grid-template-columns:1fr}
+ .passos{padding:18px}
+}
+
+@media(max-height:690px) and (max-width:740px){
+ .retrato{min-height:110px;padding:14px 18px}
+ .retrato strong{font-size:22px}
+ .passos{padding:14px 16px}
+ #passo h2{font-size:25px}
+ .trilho{margin:8px 0 12px}
+ #passo fieldset{margin:12px 0 4px}
+ #passo fieldset label{min-height:44px}
+ #passo legend{margin-bottom:6px}
+ #passo p{margin:12px 0;font-size:13px}
+ #passo .chave{padding:10px 0}
+ .seguir{min-height:46px}
+ .recibo div{padding:10px 0}
+}
+#passo .whatsapp{margin-top:18px;background:#105439;text-decoration:none;text-align:center;padding:10px 14px;font-size:15px}
+#passo .whatsapp:hover{background:#0b7047}
+#passo .aviso{display:block;font-size:12px;line-height:1.4;letter-spacing:normal;text-transform:none;color:#555;margin:10px auto 16px;text-align:center}
+#passo .aviso:before{display:none}
+#passo :is(#salvar,#concluir){background:transparent;color:#141518;border:1px solid #929393}
+#passo :is(#salvar,#concluir):hover{background:#e7e7e3}
